@@ -3,7 +3,7 @@ import { SolutionData } from '../types';
 export const solutionsData: Record<string, SolutionData> = {
   'esculturas-em-fibra-de-vidro': {
     slug: 'esculturas-em-fibra-de-vidro',
-    path: '/esculturas-em-fibra-de-vidro',
+    path: '/esculturas-em-fibra-de-vidro/',
     title: 'Esculturas em Fibra de Vidro | Fabricação Sob Medida',
     h1: 'Esculturas em Fibra de Vidro Sob Encomenda',
     subtitle: 'Fabricação de esculturas anatômicas, figurativas, mascotes e monumentos com alta fidelidade volumétrica e máxima durabilidade para áreas internas e externas.',
@@ -79,7 +79,7 @@ export const solutionsData: Record<string, SolutionData> = {
   },
   'cenografia-em-fibra-de-vidro': {
     slug: 'cenografia-em-fibra-de-vidro',
-    path: '/cenografia-em-fibra-de-vidro',
+    path: '/cenografia-em-fibra-de-vidro/',
     title: 'Cenografia em Fibra de Vidro | Elementos Cênicos e Fachadas',
     h1: 'Cenografia em Fibra de Vidro para Grandes Eventos e Espaços Comerciais',
     subtitle: 'Soluções cenográficas volumétricas de alta durabilidade, portais de entrada, estruturas suspensas e ambientações imersivas para shopping centers, festivais e feiras corporativas.',
@@ -151,7 +151,7 @@ export const solutionsData: Record<string, SolutionData> = {
   },
   'pecas-sazonais-em-fibra-de-vidro': {
     slug: 'pecas-sazonais-em-fibra-de-vidro',
-    path: '/pecas-sazonais-em-fibra-de-vidro',
+    path: '/pecas-sazonais-em-fibra-de-vidro/',
     title: 'Peças Sazonais em Fibra de Vidro | Páscoa, Carnaval e Natal',
     h1: 'Peças Sazonais em Fibra de Vidro para Páscoa, Carnaval e Natal',
     subtitle: 'Fabricação personalizada de bonecos monumentais, ovos gigantes decorados, carros alegóricos e decorações natalinas resistentes para campanhas municipais e centros comerciais.',
@@ -223,7 +223,7 @@ export const solutionsData: Record<string, SolutionData> = {
   },
   'pecas-tecnicas-em-fibra-de-vidro': {
     slug: 'pecas-tecnicas-em-fibra-de-vidro',
-    path: '/pecas-tecnicas-em-fibra-de-vidro',
+    path: '/pecas-tecnicas-em-fibra-de-vidro/',
     title: 'Peças Técnicas em Fibra de Vidro | Indústria e Engenharia PRFV',
     h1: 'Peças Técnicas e Carenagens Industriais em Fibra de Vidro (PRFV)',
     subtitle: 'Fabricação sob medida de carenagens para maquinários, caixas técnicas, cones e componentes industriais com alta resistência mecânica, leveza e imunidade à corrosão.',

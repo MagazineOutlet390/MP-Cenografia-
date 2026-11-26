@@ -79,7 +79,7 @@ Para compreender a fundo cada etapa de transformação físico-química dessa te
 
 ## 2. Esculturas artísticas e animais em tamanho real
 
-Uma das aplicações de maior destaque visual da [fabricação de peças em fibra de vidro](/esculturas-em-fibra-de-vidro) são as esculturas volumétricas de animais em escala 1:1. 
+Uma das aplicações de maior destaque visual da [fabricação de peças em fibra de vidro](/esculturas-em-fibra-de-vidro/) são as esculturas volumétricas de animais em escala 1:1. 
 
 Projetos como touros reprodutores, cavalos de raça, felinos selvagens e espécies aquáticas exigem fidelidade muscular milimétrica, aprumo anatômico e textura de pelagem convincente. O compósito permite:
 - **Reprodução precisa de relevos orgânicos:** Musculatura, veias, dobras de pele e detalhes faciais capturados na matriz.
@@ -116,7 +116,7 @@ Descubra o passo a passo de projetos para centros comerciais e eventos no artigo
 
 ## 5. Peças sazonais para Páscoa, Natal e Carnaval
 
-As campanhas sazonais exigem acervos que possam ser reutilizados por vários anos consecutivos. Ao contrário de cenários descartáveis, as [peças sazonais em fibra de vidro](/pecas-sazonais-em-fibra-de-vidro) representam um investimento patrimonial inteligente para prefeituras e shoppings:
+As campanhas sazonais exigem acervos que possam ser reutilizados por vários anos consecutivos. Ao contrário de cenários descartáveis, as [peças sazonais em fibra de vidro](/pecas-sazonais-em-fibra-de-vidro/) representam um investimento patrimonial inteligente para prefeituras e shoppings:
 - **Páscoa:** Ovos gigantes ornamentados (de 1,5m a 3m), coelhos em diversas poses e cenários interativos de primavera.
 - **Carnaval:** Esculturas de grande envergadura para carros alegóricos e camarotes, aliando leveza de deslocamento à intensidade de cores fluorescentes e metalizadas.
 - **Natal:** Figuras monumentais de Papai Noel, trenós táteis em que crianças podem sentar para fotos, soldadinhos de chumbo e caixas de presentes iluminadas preparadas para conduítes elétricos embutidos.
@@ -153,12 +153,12 @@ Para projetos com tiragens unitárias extremamente simples (ex: uma placa perfei
 
 ## 8. Como planejar seu projeto com uma fábrica especializada
 
-Para transformar um croqui, imagem de referência ou projeto 3D em uma peça real durável, é fundamental trabalhar em parceria com uma [fábrica de fibra de vidro](/sobre) que domine tanto a arte da modelagem quanto o cálculo de laminação.
+Para transformar um croqui, imagem de referência ou projeto 3D em uma peça real durável, é fundamental trabalhar em parceria com uma [fábrica de fibra de vidro](/sobre/) que domine tanto a arte da modelagem quanto o cálculo de laminação.
 
 Na **MP Cenografia**, com mais de 18 anos de mercado e atendimento a projetos de grande porte em todo o Brasil, apoiamos seu projeto desde a consultoria inicial de materiais até a expedição técnica.
 
 **Pronto para tirar sua ideia do papel?**
-Solicite uma consultoria técnica sem compromisso: converse com nossos especialistas pelo [WhatsApp da MP Cenografia](https://wa.me/5511966499640) ou acesse nossa página de [solicitação de orçamento](/contato#orcamento).
+Solicite uma consultoria técnica sem compromisso: converse com nossos especialistas pelo [WhatsApp da MP Cenografia](https://wa.me/5511966499640) ou acesse nossa página de [solicitação de orçamento](/contato/#orcamento).
     `,
     faq: [
       {
@@ -227,7 +227,7 @@ Solicite uma consultoria técnica sem compromisso: converse com nossos especiali
     content: `
 A fabricação de compósitos poliméricos reforçados com fibras é uma das disciplinas mais fascinantes da engenharia moderna: une cálculos precisos de resistência estrutural à habilidade artesanal de acabamento de superfícies. Quando um cliente pergunta **como é feita uma peça de fibra de vidro**, é essencial compreender que não se trata de uma simples estamparia mecânica, mas de um processo cuidadoso de transformação química e física.
 
-Na [MP Cenografia](/), conceituada [fábrica de fibra de vidro](/sobre) em São Paulo com atuação nacional, cada peça sob encomenda atravessa um fluxo padronizado de controle de qualidade para garantir resistência mecânica e fidelidade estética.
+Na [MP Cenografia](/), conceituada [fábrica de fibra de vidro](/sobre/) em São Paulo com atuação nacional, cada peça sob encomenda atravessa um fluxo padronizado de controle de qualidade para garantir resistência mecânica e fidelidade estética.
 
 Se você está pesquisando [o que pode ser fabricado em fibra de vidro](/blog/o-que-pode-ser-fabricado-em-fibra-de-vidro/), entender as etapas de manufatura fornecerá insights valiosos para planejar cronogramas e orçamentos.
 
@@ -297,7 +297,7 @@ Os principais fatores que determinam o valor de investimento em uma peça de fib
 - **Volume e escala da peça:** Peças monumentais demandam mais matéria-prima, tempo de laminação e logística de caminhão prancha.
 - **Complexidade de acabamento:** Pinturas artísticas manuais ou vitrificações exigem mais horas de artistas especializados do que uma pintura monocromática.
 
-Para consultar a viabilidade técnica e solicitar um estudo de engenharia para sua demanda, [fale com a MP Cenografia pelo WhatsApp](https://wa.me/5511966499640) ou envie seu memorial descritivo em nossa [página de contato](/contato).
+Para consultar a viabilidade técnica e solicitar um estudo de engenharia para sua demanda, [fale com a MP Cenografia pelo WhatsApp](https://wa.me/5511966499640) ou envie seu memorial descritivo em nossa [página de contato](/contato/).
     `,
     faq: [
       {
@@ -363,7 +363,7 @@ Em um mercado saturado de comunicações bidimensionais e telas digitais, o impa
 
 A capacidade de moldar compósitos avançados de PRFV possibilita reproduzir desde a imponente musculatura de um touro reprodutor até o dinamismo multicolorido de um cavalo artístico ou o carisma de um mascote institucional.
 
-Na [MP Cenografia](/), [empresa especializada em peças de fibra de vidro](/sobre), aliamos sensibilidade artística e engenharia para criar esculturas que resistem à passagem das estações sem perder o encantamento plástico.
+Na [MP Cenografia](/), [empresa especializada em peças de fibra de vidro](/sobre/), aliamos sensibilidade artística e engenharia para criar esculturas que resistem à passagem das estações sem perder o encantamento plástico.
 
 Para entender o universo amplo das peças possíveis neste material, visite nosso guia sobre [o que pode ser fabricado em fibra de vidro](/blog/o-que-pode-ser-fabricado-em-fibra-de-vidro/).
 
@@ -424,7 +424,7 @@ As esculturas da MP Cenografia são concebidas para durar anos sob intempéries 
 
 Se sua empresa, agência ou empreendimento planeja encomendar uma escultura artística sob medida, a equipe técnica da **MP Cenografia** está preparada para dimensionar o projeto com exatidão.
 
-Conheça nossa galeria completa de [esculturas em fibra de vidro](/esculturas-em-fibra-de-vidro), navegue pelos casos reais em nosso [portfólio](/portfolio) ou [inicie uma conversa direta pelo WhatsApp](https://wa.me/5511966499640) para receber um estudo de viabilidade técnica.
+Conheça nossa galeria completa de [esculturas em fibra de vidro](/esculturas-em-fibra-de-vidro/), navegue pelos casos reais em nosso [portfólio](/portfolio/) ou [inicie uma conversa direta pelo WhatsApp](https://wa.me/5511966499640) para receber um estudo de viabilidade técnica.
     `,
     faq: [
       {
@@ -490,7 +490,7 @@ A cenografia contemporânea deixou de ser um simples pano de fundo para se trans
 
 Nesse cenário, a **cenografia em fibra de vidro** consolidou-se como o material definitivo para cenógrafos e diretores de produção que não abrem mão de formas arrojadas e execução impecável.
 
-A [MP Cenografia](/), fabricante com know-how comprovado no atendimento a grandes marcas e shoppings, produz [peças personalizadas em fibra de vidro](/cenografia-em-fibra-de-vidro) com engenharia modular para montagens descomplicadas.
+A [MP Cenografia](/), fabricante com know-how comprovado no atendimento a grandes marcas e shoppings, produz [peças personalizadas em fibra de vidro](/cenografia-em-fibra-de-vidro/) com engenharia modular para montagens descomplicadas.
 
 Conheça também a visão abrangente das aplicações no artigo sobre [o que pode ser fabricado em fibra de vidro](/blog/o-que-pode-ser-fabricado-em-fibra-de-vidro/).
 
@@ -549,7 +549,7 @@ Se sua produtora, agência de live marketing ou administração de shopping cent
 2. Nossa equipe realiza a consultoria construtiva, indicando o melhor método de modulação e pontos de ancoragem.
 3. Acompanhamos a entrega técnica com toda a documentação necessária.
 
-[Solicite uma proposta corporativa para seu evento](https://wa.me/5511966499640) ou acesse nossa página de [solicitação de orçamento](/contato#orcamento).
+[Solicite uma proposta corporativa para seu evento](https://wa.me/5511966499640) ou acesse nossa página de [solicitação de orçamento](/contato/#orcamento).
     `,
     faq: [
       {
@@ -616,7 +616,7 @@ A utilização de compósitos poliméricos na engenharia industrial avançou de 
 
 No entanto, ao contrário de soluções decorativas, o desenvolvimento de componentes industriais em PRFV exige formulações específicas de resinas e controle rigoroso de espessura e tolerâncias de furação.
 
-Na [MP Cenografia](/), atuamos na [fabricação de peças técnicas em fibra de vidro](/pecas-tecnicas-em-fibra-de-vidro), atendendo montadoras e indústrias de equipamentos sob encomenda com rigor técnico.
+Na [MP Cenografia](/), atuamos na [fabricação de peças técnicas em fibra de vidro](/pecas-tecnicas-em-fibra-de-vidro/), atendendo montadoras e indústrias de equipamentos sob encomenda com rigor técnico.
 
 Para compreender o leque completo de possibilidades do compósito, consulte nosso artigo sobre [o que pode ser feito em fibra de vidro](/blog/o-que-pode-ser-fabricado-em-fibra-de-vidro/).
 
@@ -688,7 +688,7 @@ Para que nossa equipe de engenharia analise seu componente industrial com precis
 
 A **MP Cenografia** conta com experiência industrial para validar moldes de precisão e entregar peças técnicas com repetibilidade dimensional garantida.
 
-[Converse diretamente com nosso suporte técnico no WhatsApp](https://wa.me/5511966499640) ou formalize seu pedido em nossa [página de contato corporativo](/contato).
+[Converse diretamente com nosso suporte técnico no WhatsApp](https://wa.me/5511966499640) ou formalize seu pedido em nossa [página de contato corporativo](/contato/).
     `,
     faq: [
       {

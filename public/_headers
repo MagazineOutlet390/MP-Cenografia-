@@ -1,4 +1,10 @@
+/200
+  X-Robots-Tag: noindex, nofollow
+
 /200.html
+  X-Robots-Tag: noindex, nofollow
+
+/404
   X-Robots-Tag: noindex, nofollow
 
 /404.html
