@@ -11,7 +11,7 @@ const PHRASES = [
 
 export function HeroTypewriter() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [currentText, setCurrentText] = useState('');
+  const [currentText, setCurrentText] = useState(PHRASES[0]);
   const [isDeleting, setIsDeleting] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -31,27 +31,21 @@ export function HeroTypewriter() {
     }
 
     const targetPhrase = PHRASES[phraseIndex];
-    const typingSpeed = isDeleting ? 28 : 55;
-    const pauseBeforeDelete = 2200;
+    const isComplete = !isDeleting && currentText === targetPhrase;
+    const delay = isComplete ? 2200 : isDeleting ? 28 : 55;
 
     const timer = setTimeout(() => {
-      if (!isDeleting) {
-        if (currentText.length < targetPhrase.length) {
-          setCurrentText(targetPhrase.substring(0, currentText.length + 1));
-        } else {
-          // Finished typing phrase, pause then start deleting
-          setTimeout(() => setIsDeleting(true), pauseBeforeDelete);
-        }
+      if (isComplete) {
+        setIsDeleting(true);
+      } else if (!isDeleting) {
+        setCurrentText(targetPhrase.substring(0, currentText.length + 1));
+      } else if (currentText.length > 0) {
+        setCurrentText(targetPhrase.substring(0, currentText.length - 1));
       } else {
-        if (currentText.length > 0) {
-          setCurrentText(targetPhrase.substring(0, currentText.length - 1));
-        } else {
-          // Finished deleting, move to next phrase
-          setIsDeleting(false);
-          setPhraseIndex((prev) => (prev + 1) % PHRASES.length);
-        }
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % PHRASES.length);
       }
-    }, typingSpeed);
+    }, delay);
 
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, phraseIndex, prefersReducedMotion]);

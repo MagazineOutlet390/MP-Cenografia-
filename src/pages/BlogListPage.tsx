@@ -1,20 +1,18 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, ArrowUpRight, Search, Sparkles, BookOpen } from 'lucide-react';
-import { getPosts } from '../lib/content';
-import { BlogPost } from '../types';
+import { getPostsSync } from '../lib/content';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
+import { getBlogListSeo } from '../lib/seoConfig';
 
 export function BlogListPage() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
+  const posts = getPostsSync();
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [searchTerm, setSearchTerm] = useState<string>('');
-
-  useEffect(() => {
-    getPosts().then(setPosts);
-  }, []);
+  const seo = getBlogListSeo();
 
   // Distinct categories
   const categories = useMemo(() => {
@@ -48,9 +46,14 @@ export function BlogListPage() {
   return (
     <>
       <SEO
-        title="Blog e Conhecimento Técnico em Fibra de Vidro | MP Cenografia"
-        description="Hub de engenharia e fabricação de peças sob medida em fibra de vidro (PRFV). Esculturas realistas, cenografia monumental e peças técnicas para todo o Brasil."
-        canonicalPath="/blog/"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -127,9 +130,12 @@ export function BlogListPage() {
 
                   {/* Right / Image */}
                   <div className="lg:col-span-5 h-72 sm:h-96 lg:h-full min-h-[320px] relative overflow-hidden bg-slate-900">
-                    <img
+                    <OptimizedImage
                       src={pillarPost.image}
                       alt={pillarPost.alt}
+                      width={800}
+                      height={500}
+                      fetchPriority="high"
                       className="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-700"
                       loading="eager"
                     />
@@ -203,7 +209,7 @@ export function BlogListPage() {
                       to={`/blog/${post.slug}/`}
                       className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden block"
                     >
-                      <img
+                      <OptimizedImage
                         src={post.image}
                         alt={post.alt}
                         width={600}
@@ -235,11 +241,11 @@ export function BlogListPage() {
                           </span>
                         </div>
 
-                        <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors leading-snug line-clamp-2">
+                        <h2 className="font-serif text-lg sm:text-xl font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors leading-snug line-clamp-2">
                           <Link to={`/blog/${post.slug}/`}>
                             {post.title}
                           </Link>
-                        </h3>
+                        </h2>
 
                         <p className="text-xs sm:text-sm text-[#64748B] leading-relaxed line-clamp-3">
                           {post.excerpt}
@@ -275,9 +281,9 @@ export function BlogListPage() {
             <span className="text-xs font-bold uppercase tracking-wider text-[#2A5FA5]">
               Fabricação Sob Demanda no Brasil
             </span>
-            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220]">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220]">
               Precisa de uma estrutura ou peça personalizada em fibra de vidro?
-            </h3>
+            </h2>
             <p className="text-sm sm:text-base text-[#64748B] leading-relaxed max-w-2xl mx-auto">
               Nossa equipe de engenharia e modelagem técnica analisa plantas arquitetônicas, sketches e modelos 3D para produzir com precisão industrial, alta durabilidade e entrega garantida para sua empresa ou agência.
             </p>

@@ -11,37 +11,22 @@ import { BlogPreviewSection } from '../components/BlogPreviewSection';
 import { FAQSection } from '../components/FAQSection';
 import { WhereWeAreSection } from '../components/WhereWeAreSection';
 import { BudgetFormSection } from '../components/BudgetFormSection';
-import { companyData } from '../data/company';
-import { formatCanonicalUrl } from '../constants/site';
+import { getHomeSeo } from '../lib/seoConfig';
 
 export function HomePage() {
+  const seo = getHomeSeo();
+
   return (
     <>
       <SEO
-        title="MP Cenografia | Fabricação de Peças em Fibra de Vidro"
-        description="Fábrica especializada na fabricação personalizada de peças em fibra de vidro, esculturas em tamanho real, cenografia e peças técnicas. Atendimento em todo o Brasil."
-        canonicalPath="/"
-        ogImage="/og-image.jpg"
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'LocalBusiness',
-          name: companyData.name,
-          legalName: companyData.name,
-          url: formatCanonicalUrl('/'),
-          telephone: companyData.telephone,
-          email: companyData.email,
-          description: companyData.tagline,
-          address: {
-            '@type': 'PostalAddress',
-            streetAddress: companyData.address.street,
-            addressLocality: companyData.address.city,
-            addressRegion: companyData.address.state,
-            postalCode: companyData.address.zipCode,
-            addressCountry: companyData.address.country,
-          },
-          openingHours: 'Mo-Fr 08:00-18:00',
-          hasMap: companyData.googleMapsProfileUrl,
-        }}
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       {/* 1. Hero */}

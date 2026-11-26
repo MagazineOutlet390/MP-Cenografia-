@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
-import { companyData } from '../data/company';
-import { SITE_URL, formatCanonicalUrl, formatAbsoluteImageUrl } from '../constants/site';
+import { useEffect, useRef } from 'react';
+import { formatAbsoluteImageUrl, formatCanonicalUrl } from '../constants/site';
+import { getDefaultLocalBusinessSchema, getImageDimensions } from '../lib/seoConfig';
 
 interface SEOProps {
   title: string;
@@ -8,6 +8,9 @@ interface SEOProps {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   ogImage?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  articlePublishedTime?: string;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -17,8 +20,13 @@ export function SEO({
   canonicalPath = '',
   ogType = 'website',
   ogImage = '/og-image.jpg',
+  ogImageWidth,
+  ogImageHeight,
+  articlePublishedTime,
   schema,
 }: SEOProps) {
+  const isFirstMount = useRef(true);
+
   useEffect(() => {
     // 1. Title
     const formattedTitle = title.includes('MP Cenografia') ? title : `${title} | MP Cenografia`;
@@ -33,6 +41,10 @@ export function SEO({
         document.head.appendChild(element);
       }
       element.setAttribute('content', content);
+    };
+
+    const removeMeta = (attr: string, key: string) => {
+      document.querySelectorAll(`meta[${attr}="${key}"]`).forEach((node) => node.remove());
     };
 
     // 2. Standard Meta & Robots
@@ -56,8 +68,11 @@ export function SEO({
     }
     canonicalLink.setAttribute('href', fullUrl);
 
-    // Resolve absolute image URL for OpenGraph and Twitter
+    // Resolve absolute image URL and dimensions for OpenGraph and Twitter
     const absoluteImageUrl = formatAbsoluteImageUrl(ogImage);
+    const dims = getImageDimensions(ogImage);
+    const resolvedWidth = ogImageWidth ?? dims.width;
+    const resolvedHeight = ogImageHeight ?? dims.height;
 
     // 4. OpenGraph
     updateMeta('property', 'og:title', formattedTitle);
@@ -68,9 +83,20 @@ export function SEO({
     updateMeta('property', 'og:locale', 'pt_BR');
     updateMeta('property', 'og:image', absoluteImageUrl);
     updateMeta('property', 'og:image:secure_url', absoluteImageUrl);
-    updateMeta('property', 'og:image:width', '1200');
-    updateMeta('property', 'og:image:height', '630');
+    if (resolvedWidth && resolvedHeight) {
+      updateMeta('property', 'og:image:width', String(resolvedWidth));
+      updateMeta('property', 'og:image:height', String(resolvedHeight));
+    } else {
+      removeMeta('property', 'og:image:width');
+      removeMeta('property', 'og:image:height');
+    }
     updateMeta('property', 'og:image:alt', formattedTitle);
+
+    if (ogType === 'article' && articlePublishedTime) {
+      updateMeta('property', 'article:published_time', articlePublishedTime);
+    } else {
+      removeMeta('property', 'article:published_time');
+    }
 
     // 5. Twitter Card
     updateMeta('name', 'twitter:card', 'summary_large_image');
@@ -79,29 +105,15 @@ export function SEO({
     updateMeta('name', 'twitter:image', absoluteImageUrl);
     updateMeta('name', 'twitter:image:alt', formattedTitle);
 
-    // 6. JSON-LD Structured Data
-    const defaultSchema = {
-      '@context': 'https://schema.org',
-      '@type': 'LocalBusiness',
-      name: companyData.name,
-      legalName: companyData.name,
-      url: formatCanonicalUrl('/'),
-      telephone: companyData.telephone,
-      email: companyData.email,
-      description: companyData.tagline,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: companyData.address.street,
-        addressLocality: companyData.address.city,
-        addressRegion: companyData.address.state,
-        postalCode: companyData.address.zipCode,
-        addressCountry: companyData.address.country,
-      },
-      openingHours: 'Mo-Fr 08:00-18:00',
-      hasMap: companyData.googleMapsProfileUrl,
-    };
+    // 6. JSON-LD Structured Data (apenas uma tag unificada)
+    const targetSchema = schema || getDefaultLocalBusinessSchema();
+    const existingSchemas = document.querySelectorAll('script[type="application/ld+json"]');
+    existingSchemas.forEach((node) => {
+      if (node.id !== 'seo-schema-json') {
+        node.remove();
+      }
+    });
 
-    const targetSchema = schema || defaultSchema;
     let schemaScript = document.getElementById('seo-schema-json') as HTMLScriptElement | null;
     if (!schemaScript) {
       schemaScript = document.createElement('script');
@@ -111,9 +123,23 @@ export function SEO({
     }
     schemaScript.textContent = JSON.stringify(targetSchema);
 
-    // Scroll to top upon page navigation
-    window.scrollTo(0, 0);
-  }, [title, description, canonicalPath, ogType, ogImage, schema]);
+    // Scroll to top upon client-side SPA navigation (skip initial hydration mount & hash anchors)
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+    } else if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+  }, [
+    title,
+    description,
+    canonicalPath,
+    ogType,
+    ogImage,
+    ogImageWidth,
+    ogImageHeight,
+    articlePublishedTime,
+    schema,
+  ]);
 
   return null;
 }

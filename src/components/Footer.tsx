@@ -32,9 +32,9 @@ export function Footer() {
 
           {/* Solutions Column */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
+            <h2 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
               Soluções
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-[#64748B]">
               <li>
                 <Link
@@ -73,9 +73,9 @@ export function Footer() {
 
           {/* Institutional Column */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
+            <h2 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
               Institucional
-            </h4>
+            </h2>
             <ul className="space-y-2 text-sm text-[#64748B]">
               <li>
                 <Link to="/" className="hover:text-[#2A5FA5] transition-colors">
@@ -107,9 +107,9 @@ export function Footer() {
 
           {/* Contact Column */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
+            <h2 className="text-xs font-semibold tracking-wider text-[#0B1220] uppercase font-sans">
               Fale Conosco
-            </h4>
+            </h2>
             <div className="space-y-2 text-sm text-[#64748B]">
               <a
                 href={companyData.whatsappLink}

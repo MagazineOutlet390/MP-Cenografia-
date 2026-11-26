@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, Calendar, Clock } from 'lucide-react';
 import { blogPosts } from '../data/blog';
+import { OptimizedImage } from './OptimizedImage';
 
 export function BlogPreviewSection() {
   const posts = blogPosts.slice(0, 3);
@@ -41,7 +42,7 @@ export function BlogPreviewSection() {
               className="group flex flex-col rounded-xl border border-[#E5E7EB] bg-white overflow-hidden hover:border-[#2A5FA5] hover:shadow-md transition-all duration-300"
             >
               <Link to={`/blog/${post.slug}/`} className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden block">
-                <img
+                <OptimizedImage
                   src={post.image}
                   alt={post.alt}
                   width={400}

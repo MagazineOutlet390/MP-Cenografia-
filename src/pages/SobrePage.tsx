@@ -5,8 +5,10 @@ import { ProcessSection } from '../components/ProcessSection';
 import { WhereWeAreSection } from '../components/WhereWeAreSection';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
+import { getSobreSeo } from '../lib/seoConfig';
 
 export function SobrePage() {
+  const seo = getSobreSeo();
   const pillars = [
     {
       icon: Award,
@@ -33,9 +35,14 @@ export function SobrePage() {
   return (
     <>
       <SEO
-        title="Sobre a MP Cenografia | Fabricante de Fibra de Vidro e Cenografia"
-        description="Conheça a história, infraestrutura e capacidade fabril da MP Cenografia. Mais de 18 anos produzindo peças sob encomenda com rigor técnico e acabamento premium."
-        canonicalPath="/sobre/"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-16 bg-white">

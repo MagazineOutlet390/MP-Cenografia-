@@ -1,43 +1,22 @@
-import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, MessageCircle, Layers, CheckCircle2 } from 'lucide-react';
-import { getProjectBySlug, getProjects } from '../lib/content';
-import { PortfolioProject } from '../types';
+import { getProjectBySlugSync, getProjectsSync } from '../lib/content';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
-import { formatAbsoluteImageUrl, formatCanonicalUrl } from '../constants/site';
+import { getProjectSeo } from '../lib/seoConfig';
 
 export function PortfolioDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [project, setProject] = useState<PortfolioProject | null>(null);
-  const [relatedProjects, setRelatedProjects] = useState<PortfolioProject[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    if (!slug) return;
-    setLoading(true);
-    getProjectBySlug(slug).then((proj) => {
-      setProject(proj);
-      if (proj) {
-        getProjects().then((all) => {
-          const related = all.filter((p) => p.category === proj.category && p.slug !== proj.slug);
-          setRelatedProjects(related.slice(0, 3));
-        });
-      }
-      setLoading(false);
-    });
-  }, [slug]);
-
-  if (loading) {
-    return (
-      <div className="pt-32 pb-24 text-center min-h-[60vh] flex items-center justify-center">
-        <p className="text-sm text-[#64748B]">Carregando projeto...</p>
-      </div>
-    );
-  }
+  const project = getProjectBySlugSync(slug);
+  const relatedProjects = project
+    ? getProjectsSync()
+        .filter((p) => p.category === project.category && p.slug !== project.slug)
+        .slice(0, 3)
+    : [];
 
   if (!project) {
     return (
@@ -55,25 +34,19 @@ export function PortfolioDetailPage() {
     );
   }
 
+  const seo = getProjectSeo(project);
+
   return (
     <>
       <SEO
-        title={`${project.title} | MP Cenografia`}
-        description={project.summary}
-        canonicalPath={`/portfolio/${project.slug}/`}
-        ogImage={project.image}
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'CreativeWork',
-          name: project.title,
-          description: project.description,
-          image: formatAbsoluteImageUrl(project.image),
-          creator: {
-            '@type': 'Organization',
-            name: companyData.name,
-            url: formatCanonicalUrl('/'),
-          },
-        }}
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -102,11 +75,12 @@ export function PortfolioDetailPage() {
           {/* Main Visual Showcase */}
           <div className="my-8 rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F8FA] shadow-md">
             <div className="relative aspect-16/9 w-full bg-[#E2E8F0]">
-              <img
+              <OptimizedImage
                 src={project.image}
                 alt={project.alt}
                 width={1200}
                 height={675}
+                fetchPriority="high"
                 className="w-full h-full object-cover"
                 loading="eager"
               />
@@ -158,9 +132,9 @@ export function PortfolioDetailPage() {
               <div className="bg-[#F7F8FA] rounded-2xl p-6 sm:p-8 border border-[#E5E7EB] space-y-6">
                 <div className="flex items-center gap-2 border-b border-[#E5E7EB] pb-4">
                   <Layers className="w-5 h-5 text-[#2A5FA5]" />
-                  <h3 className="font-serif text-lg font-bold text-[#0B1220]">
+                  <h2 className="font-serif text-lg font-bold text-[#0B1220]">
                     Especificações Técnicas
-                  </h3>
+                  </h2>
                 </div>
 
                 <dl className="space-y-4 text-xs sm:text-sm">
@@ -234,7 +208,7 @@ export function PortfolioDetailPage() {
                     className="group rounded-xl border border-[#E5E7EB] overflow-hidden bg-white hover:border-[#2A5FA5] transition-all hover:shadow-xs"
                   >
                     <div className="aspect-16/10 bg-[#F7F8FA] overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={p.image}
                         alt={p.alt}
                         width={400}

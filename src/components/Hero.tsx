@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { MessageCircle, ArrowRight, Star } from 'lucide-react';
 import { HeroTypewriter } from './HeroTypewriter';
+import { OptimizedImage } from './OptimizedImage';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
 
@@ -63,11 +64,12 @@ export function Hero() {
               {/* Primary Card */}
               <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-[#F7F8FA] shadow-md transition-shadow hover:shadow-lg">
                 <div className="relative aspect-[4/4.5] sm:aspect-[4/4.5] w-full bg-[#F1F5F9] overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src="/assets/aistudio/1793993010240_34b5d8e0.jpg"
                     alt="Escultura de cavalo em fibra de vidro em escala real com pintura artística contemporânea fabricada pela MP Cenografia"
                     width={896}
                     height={1195}
+                    fetchPriority="high"
                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 hover:scale-105"
                     loading="eager"
                   />

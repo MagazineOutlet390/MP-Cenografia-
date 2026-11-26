@@ -36,9 +36,9 @@ export function CredibilityBar() {
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-[#0B1220] tracking-tight">
+                  <h2 className="text-sm font-semibold text-[#0B1220] tracking-tight">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className="text-xs text-[#64748B] leading-relaxed">
                     {item.description}
                   </p>

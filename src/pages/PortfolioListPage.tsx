@@ -1,19 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Filter } from 'lucide-react';
-import { getProjects } from '../lib/content';
-import { PortfolioProject } from '../types';
+import { getProjectsSync } from '../lib/content';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
+import { getPortfolioListSeo } from '../lib/seoConfig';
 
 export function PortfolioListPage() {
-  const [projects, setProjects] = useState<PortfolioProject[]>([]);
+  const projects = getProjectsSync();
   const [activeCategory, setActiveCategory] = useState<string>('todos');
-
-  useEffect(() => {
-    getProjects().then(setProjects);
-  }, []);
+  const seo = getPortfolioListSeo();
 
   const categories = [
     { id: 'todos', label: 'Todos os Projetos' },
@@ -30,9 +28,14 @@ export function PortfolioListPage() {
   return (
     <>
       <SEO
-        title="Portfólio de Peças em Fibra de Vidro | MP Cenografia"
-        description="Galeria de projetos, esculturas, cenografia e peças técnicas em fibra de vidro executadas pela MP Cenografia."
-        canonicalPath="/portfolio/"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -83,7 +86,7 @@ export function PortfolioListPage() {
                 className="group flex flex-col rounded-xl border border-[#E5E7EB] bg-white overflow-hidden hover:border-[#2A5FA5] hover:shadow-md transition-all duration-300"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={project.image}
                     alt={project.alt}
                     width={500}

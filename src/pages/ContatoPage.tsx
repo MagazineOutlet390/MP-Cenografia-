@@ -6,14 +6,22 @@ import { WhereWeAreSection } from '../components/WhereWeAreSection';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
+import { getContatoSeo } from '../lib/seoConfig';
 
 export function ContatoPage() {
+  const seo = getContatoSeo();
+
   return (
     <>
       <SEO
-        title="Contato e Orçamentos | MP Cenografia"
-        description="Fale diretamente com os especialistas da MP Cenografia. Solicite propostas comerciais para esculturas, cenografia e peças técnicas em fibra de vidro."
-        canonicalPath="/contato/"
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-12 bg-white">
@@ -42,9 +50,9 @@ export function ContatoPage() {
                 <MessageCircle className="w-5 h-5 fill-white" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-bold text-[#0B1220]">
+                <h2 className="font-serif text-lg font-bold text-[#0B1220]">
                   WhatsApp Direto
-                </h3>
+                </h2>
                 <p className="text-xs text-[#64748B]">
                   Atendimento ágil para dúvidas técnicas e envio de arquivos de referência.
                 </p>
@@ -67,9 +75,9 @@ export function ContatoPage() {
                 <Mail className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-bold text-[#0B1220]">
+                <h2 className="font-serif text-lg font-bold text-[#0B1220]">
                   E-mail Comercial
-                </h3>
+                </h2>
                 <p className="text-xs text-[#64748B]">
                   Para envio de memoriais descritivos, editais e desenhos técnicos CAD.
                 </p>
@@ -89,9 +97,9 @@ export function ContatoPage() {
                 <Clock className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="font-serif text-lg font-bold text-[#0B1220]">
+                <h2 className="font-serif text-lg font-bold text-[#0B1220]">
                   Atendimento Fabril & Sede
-                </h3>
+                </h2>
                 <p className="text-xs text-[#64748B]">
                   {companyData.openingHours}
                 </p>

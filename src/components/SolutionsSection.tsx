@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
+import { OptimizedImage } from './OptimizedImage';
 
 export function SolutionsSection() {
   const solutions = [
@@ -65,7 +66,7 @@ export function SolutionsSection() {
             >
               {/* Image Preview Container */}
               <div className="relative aspect-4/3 w-full bg-[#F7F8FA] overflow-hidden">
-                <img
+                <OptimizedImage
                   src={item.image}
                   alt={item.alt}
                   width={400}

@@ -1,16 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Star, ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
-import { getGoogleReviews } from '../lib/reviews';
+import { getGoogleReviewsSync } from '../lib/reviews';
 import { GoogleReview } from '../types';
 import { companyData } from '../data/company';
 
 export function GoogleReviews() {
-  const [reviews, setReviews] = useState<GoogleReview[]>([]);
+  const [reviews] = useState<GoogleReview[]>(() => getGoogleReviewsSync());
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  useEffect(() => {
-    getGoogleReviews().then((data) => setReviews(data));
-  }, []);
 
   const nextReview = () => {
     if (reviews.length > 0) {
@@ -123,9 +119,9 @@ export function GoogleReviews() {
 
               <div className="pt-3 border-t border-[#E5E7EB] flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold text-[#0B1220]">
+                  <h3 className="text-xs font-bold text-[#0B1220]">
                     {review.authorName}
-                  </h4>
+                  </h3>
                   <span className="text-[10px] text-[#64748B]">
                     Cliente Verificado
                   </span>

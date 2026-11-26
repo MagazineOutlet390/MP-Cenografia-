@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { SolutionData, PortfolioProject } from '../types';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FAQSection } from './FAQSection';
 import { WhereWeAreSection } from './WhereWeAreSection';
 import { BudgetFormSection } from './BudgetFormSection';
 import { SEO } from './SEO';
+import { OptimizedImage } from './OptimizedImage';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
-import { formatCanonicalUrl } from '../constants/site';
+import { getSolutionSeo } from '../lib/seoConfig';
 
 interface SolutionPageTemplateProps {
   solution: SolutionData;
@@ -16,27 +17,19 @@ interface SolutionPageTemplateProps {
 }
 
 export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPageTemplateProps) {
+  const seo = getSolutionSeo(solution);
+
   return (
     <>
       <SEO
-        title={solution.title}
-        description={solution.metaDescription}
-        canonicalPath={`${solution.path.replace(/\/+$/, '')}/`}
-        ogImage={solution.heroImage}
-        schema={{
-          '@context': 'https://schema.org',
-          '@type': 'Service',
-          name: solution.h1,
-          description: solution.metaDescription,
-          provider: {
-            '@type': 'LocalBusiness',
-            name: companyData.name,
-            telephone: companyData.telephone,
-            url: formatCanonicalUrl('/'),
-          },
-          areaServed: 'Brasil',
-          serviceType: solution.h1,
-        }}
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        schema={seo.schema}
       />
 
       <div className="pt-24 pb-12 bg-white">
@@ -98,11 +91,12 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
 
             <div className="lg:col-span-5">
               <div className="relative aspect-4/3 rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F8FA] shadow-md">
-                <img
+                <OptimizedImage
                   src={solution.heroImage}
                   alt={solution.heroImageAlt}
                   width={800}
                   height={600}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
@@ -227,7 +221,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
                     className="group rounded-xl border border-[#E5E7EB] overflow-hidden bg-white hover:border-[#2A5FA5] transition-all hover:shadow-xs"
                   >
                     <div className="aspect-16/10 bg-[#F7F8FA] overflow-hidden">
-                      <img
+                      <OptimizedImage
                         src={proj.image}
                         alt={proj.alt}
                         width={400}

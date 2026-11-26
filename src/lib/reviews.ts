@@ -48,7 +48,11 @@ export const provisionalGoogleReviews: GoogleReview[] = [
  * Função de acesso às avaliações, preparada para futura integração
  * com Cloudflare Workers / Google Places API proxy de forma segura e server-side.
  */
+export function getGoogleReviewsSync(): GoogleReview[] {
+  return provisionalGoogleReviews;
+}
+
 export async function getGoogleReviews(): Promise<GoogleReview[]> {
   // Nesta primeira fase, retorna as referências provisórias locais
-  return Promise.resolve(provisionalGoogleReviews);
+  return Promise.resolve(getGoogleReviewsSync());
 }

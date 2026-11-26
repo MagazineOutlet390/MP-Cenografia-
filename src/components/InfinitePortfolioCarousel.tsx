@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { portfolioProjects } from '../data/portfolio';
+import { OptimizedImage } from './OptimizedImage';
 
 export function InfinitePortfolioCarousel() {
   // Split projects into 2 sets for two opposite moving rows
@@ -53,7 +54,7 @@ export function InfinitePortfolioCarousel() {
                 className="group relative w-72 sm:w-88 md:w-96 shrink-0 rounded-xl border border-[#E5E7EB] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#2A5FA5] transition-all"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={project.image}
                     alt={project.alt}
                     width={400}
@@ -92,7 +93,7 @@ export function InfinitePortfolioCarousel() {
                 className="group relative w-72 sm:w-88 md:w-96 shrink-0 rounded-xl border border-[#E5E7EB] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#2A5FA5] transition-all"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">
-                  <img
+                  <OptimizedImage
                     src={project.image}
                     alt={project.alt}
                     width={400}

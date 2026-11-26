@@ -14,14 +14,14 @@ import {
   Share2,
   Check
 } from 'lucide-react';
-import { getPostBySlug, getPosts } from '../lib/content';
-import { BlogPost } from '../types';
+import { getPostBySlugSync, getPostsSync } from '../lib/content';
 import { Breadcrumbs } from '../components/Breadcrumbs';
 import { SEO } from '../components/SEO';
+import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
-import { formatCanonicalUrl, formatAbsoluteImageUrl } from '../constants/site';
+import { getBlogPostSeo } from '../lib/seoConfig';
 
 // Helper to slugify heading text for anchor links
 function slugify(text: string): string {
@@ -218,22 +218,14 @@ function ArticleContentRenderer({ content, toc }: { content: string; toc?: Array
 
 export function BlogDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const [post, setPost] = useState<BlogPost | null>(null);
-  const [allPosts, setAllPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const post = getPostBySlugSync(slug);
+  const allPosts = getPostsSync();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!slug) return;
-    setLoading(true);
-    getPostBySlug(slug).then((p) => {
-      setPost(p);
-      getPosts().then((all) => {
-        setAllPosts(all);
-      });
-      setLoading(false);
-    });
+    setOpenFaqIndex(0);
+    setCopied(false);
   }, [slug]);
 
   const handleShare = () => {
@@ -249,17 +241,6 @@ export function BlogDetailPage() {
       setTimeout(() => setCopied(false), 2500);
     }
   };
-
-  if (loading) {
-    return (
-      <div className="pt-32 pb-24 text-center min-h-[60vh] flex items-center justify-center">
-        <div className="space-y-3">
-          <div className="w-8 h-8 border-3 border-[#2A5FA5] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-sm font-medium text-[#64748B]">Carregando artigo técnico...</p>
-        </div>
-      </div>
-    );
-  }
 
   if (!post) {
     return (
@@ -279,56 +260,20 @@ export function BlogDetailPage() {
 
   // Silo articles to recommend
   const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
-
-  // Schema: BlogPosting + FAQPage (if faq exists)
-  const schemas: Array<Record<string, unknown>> = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.date,
-      image: formatAbsoluteImageUrl(post.image),
-      author: {
-        '@type': 'Organization',
-        name: post.author.name,
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: companyData.name,
-        url: formatCanonicalUrl('/'),
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': formatCanonicalUrl(`/blog/${post.slug}/`),
-      },
-    },
-  ];
-
-  if (post.faq && post.faq.length > 0) {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: post.faq.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    });
-  }
+  const seo = getBlogPostSeo(post);
 
   return (
     <>
       <SEO
-        title={`${post.title} | Blog MP Cenografia`}
-        description={post.metaDescription || post.excerpt}
-        canonicalPath={`/blog/${post.slug}/`}
-        ogType="article"
-        ogImage={post.image}
-        schema={schemas}
+        title={seo.title}
+        description={seo.description}
+        canonicalPath={seo.canonicalPath}
+        ogType={seo.ogType}
+        ogImage={seo.ogImage}
+        ogImageWidth={seo.ogImageWidth}
+        ogImageHeight={seo.ogImageHeight}
+        articlePublishedTime={seo.articlePublishedTime}
+        schema={seo.schema}
       />
 
       <article className="pt-24 pb-16 bg-white">
@@ -408,11 +353,12 @@ export function BlogDetailPage() {
               
               {/* Featured Image */}
               <figure className="rounded-2xl overflow-hidden border border-[#E5E7EB] bg-[#F7F8FA] aspect-16/9 shadow-xs">
-                <img
+                <OptimizedImage
                   src={post.image}
                   alt={post.alt}
                   width={1200}
                   height={675}
+                  fetchPriority="high"
                   className="w-full h-full object-cover"
                   loading="eager"
                 />
@@ -455,9 +401,9 @@ export function BlogDetailPage() {
                     <HelpCircle className="w-4 h-4" />
                     <span>Perguntas Frequentes (FAQ)</span>
                   </div>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220]">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220]">
                     Dúvidas técnicas comuns sobre o tema
-                  </h3>
+                  </h2>
                   <p className="text-sm text-[#64748B]">
                     Respostas diretas de nossa equipe de engenharia e modelagem volumétrica para auxiliar seu projeto.
                   </p>
@@ -577,9 +523,9 @@ export function BlogDetailPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#93C5FD]">
                   Atendimento Nacional
                 </span>
-                <h4 className="font-serif text-xl font-bold leading-snug">
+                <h2 className="font-serif text-xl font-bold leading-snug">
                   Tem um projeto sob medida em fibra de vidro?
-                </h4>
+                </h2>
                 <p className="text-xs text-slate-300 leading-relaxed">
                   A MP Cenografia fabrica esculturas gigantes, cenografia para eventos e peças técnicas com entrega e logística especializada em todo o Brasil.
                 </p>
@@ -605,9 +551,9 @@ export function BlogDetailPage() {
 
               {/* Categorias & Soluções */}
               <div className="p-6 rounded-2xl bg-white border border-[#E5E7EB] space-y-4">
-                <h4 className="font-serif text-base font-bold text-[#0B1220]">
+                <h2 className="font-serif text-base font-bold text-[#0B1220]">
                   Soluções Fabricadas em PRFV
-                </h4>
+                </h2>
                 <ul className="space-y-2 text-xs">
                   <li>
                     <Link
@@ -660,9 +606,9 @@ export function BlogDetailPage() {
                   <span className="text-xs font-semibold tracking-wider text-[#2A5FA5] uppercase">
                     Cluster de Conhecimento em Fibra de Vidro
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220] mt-1">
+                  <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1220] mt-1">
                     Continue explorando nosso Silo Técnico
-                  </h3>
+                  </h2>
                 </div>
                 <Link
                   to="/blog/"
@@ -682,9 +628,11 @@ export function BlogDetailPage() {
                   >
                     <div className="space-y-3">
                       <div className="aspect-16/10 rounded-xl overflow-hidden bg-[#F7F8FA]">
-                        <img
+                        <OptimizedImage
                           src={r.image}
                           alt={r.alt}
+                          width={400}
+                          height={250}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           loading="lazy"
                         />
@@ -692,9 +640,9 @@ export function BlogDetailPage() {
                       <span className="text-[11px] font-semibold text-[#2A5FA5] uppercase">
                         {r.category}
                       </span>
-                      <h4 className="font-serif text-base font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors line-clamp-2">
+                      <h3 className="font-serif text-base font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors line-clamp-2">
                         {r.title}
-                      </h4>
+                      </h3>
                       <p className="text-xs text-[#64748B] line-clamp-2">
                         {r.excerpt}
                       </p>
