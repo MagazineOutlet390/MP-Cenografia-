@@ -41,7 +41,7 @@ export function CorporateSection() {
 
             <div className="pt-4">
               <Link
-                to="/contato#orcamento"
+                to="/contato/#orcamento"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-white bg-[#2A5FA5] hover:bg-[#1E4680] rounded-lg shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-[#2A5FA5]"
               >
                 <span>Solicitar proposta corporativa</span>

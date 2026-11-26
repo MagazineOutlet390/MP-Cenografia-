@@ -32,7 +32,7 @@ export function PortfolioListPage() {
       <SEO
         title="Portfólio de Peças em Fibra de Vidro | MP Cenografia"
         description="Galeria de projetos, esculturas, cenografia e peças técnicas em fibra de vidro executadas pela MP Cenografia."
-        canonicalPath="/portfolio"
+        canonicalPath="/portfolio/"
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -79,7 +79,7 @@ export function PortfolioListPage() {
             {filteredProjects.map((project) => (
               <Link
                 key={project.id}
-                to={`/portfolio/${project.slug}`}
+                to={`/portfolio/${project.slug}/`}
                 className="group flex flex-col rounded-xl border border-[#E5E7EB] bg-white overflow-hidden hover:border-[#2A5FA5] hover:shadow-md transition-all duration-300"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">

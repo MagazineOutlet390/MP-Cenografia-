@@ -24,7 +24,7 @@ export function BlogPreviewSection() {
 
           <div>
             <Link
-              to="/blog"
+              to="/blog/"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0B1220] hover:text-[#2A5FA5] border border-[#E5E7EB] hover:border-[#2A5FA5] rounded-lg transition-colors bg-white shadow-2xs whitespace-nowrap"
             >
               <span>Ver todos os artigos</span>
@@ -40,7 +40,7 @@ export function BlogPreviewSection() {
               key={post.id}
               className="group flex flex-col rounded-xl border border-[#E5E7EB] bg-white overflow-hidden hover:border-[#2A5FA5] hover:shadow-md transition-all duration-300"
             >
-              <Link to={`/blog/${post.slug}`} className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden block">
+              <Link to={`/blog/${post.slug}/`} className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden block">
                 <img
                   src={post.image}
                   alt={post.alt}
@@ -69,7 +69,7 @@ export function BlogPreviewSection() {
                   </div>
 
                   <h3 className="font-serif text-lg font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors leading-snug line-clamp-2">
-                    <Link to={`/blog/${post.slug}`}>
+                    <Link to={`/blog/${post.slug}/`}>
                       {post.title}
                     </Link>
                   </h3>
@@ -81,7 +81,7 @@ export function BlogPreviewSection() {
 
                 <div className="pt-2">
                   <Link
-                    to={`/blog/${post.slug}`}
+                    to={`/blog/${post.slug}/`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-[#2A5FA5] hover:text-[#1E4680]"
                   >
                     <span>Ler artigo completo</span>

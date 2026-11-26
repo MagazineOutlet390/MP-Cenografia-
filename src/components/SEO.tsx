@@ -16,7 +16,7 @@ export function SEO({
   description,
   canonicalPath = '',
   ogType = 'website',
-  ogImage = '/portfolio/escultura-boi-fibra-de-vidro.svg',
+  ogImage = '/og-image.jpg',
   schema,
 }: SEOProps) {
   useEffect(() => {
@@ -35,14 +35,20 @@ export function SEO({
       element.setAttribute('content', content);
     };
 
-    // 2. Standard Meta
+    // 2. Standard Meta & Robots
     updateMeta('name', 'description', description);
+    updateMeta('name', 'robots', 'index, follow');
 
-    // 3. Canonical Link (sempre com https://mpcenografia.com e barra no final)
+    // 3. Canonical Link (garante tag única sempre com https://mpcenografia.com e barra no final)
     const activePath = canonicalPath || (typeof window !== 'undefined' ? window.location.pathname : '/');
     const fullUrl = formatCanonicalUrl(activePath);
 
-    let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    const existingCanonicals = document.querySelectorAll('link[rel="canonical"]');
+    existingCanonicals.forEach((node, idx) => {
+      if (idx > 0) node.remove();
+    });
+
+    let canonicalLink = existingCanonicals[0] as HTMLLinkElement | undefined;
     if (!canonicalLink) {
       canonicalLink = document.createElement('link');
       canonicalLink.setAttribute('rel', 'canonical');

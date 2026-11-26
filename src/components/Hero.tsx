@@ -47,7 +47,7 @@ export function Hero() {
               </a>
 
               <Link
-                to="/portfolio"
+                to="/portfolio/"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B1220] bg-[#FFFFFF] hover:bg-[#F7F8FA] border border-[#E5E7EB] hover:border-[#CBD5E1] rounded-lg transition-all focus-visible:outline-2 focus-visible:outline-[#2A5FA5]"
               >
                 <span>Ver portfólio</span>

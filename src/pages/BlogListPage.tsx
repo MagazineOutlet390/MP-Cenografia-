@@ -50,7 +50,7 @@ export function BlogListPage() {
       <SEO
         title="Blog e Conhecimento Técnico em Fibra de Vidro | MP Cenografia"
         description="Hub de engenharia e fabricação de peças sob medida em fibra de vidro (PRFV). Esculturas realistas, cenografia monumental e peças técnicas para todo o Brasil."
-        canonicalPath="/blog"
+        canonicalPath="/blog/"
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -92,7 +92,7 @@ export function BlogListPage() {
                       </div>
 
                       <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight leading-tight">
-                        <Link to={`/blog/${pillarPost.slug}`} className="hover:text-[#93C5FD] transition-colors">
+                        <Link to={`/blog/${pillarPost.slug}/`} className="hover:text-[#93C5FD] transition-colors">
                           {pillarPost.title}
                         </Link>
                       </h2>
@@ -116,7 +116,7 @@ export function BlogListPage() {
                       </div>
 
                       <Link
-                        to={`/blog/${pillarPost.slug}`}
+                        to={`/blog/${pillarPost.slug}/`}
                         className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-[#0B1220] font-semibold text-xs hover:bg-[#93C5FD] transition-colors shadow-xs"
                       >
                         <span>Acessar Guia Completo</span>
@@ -200,7 +200,7 @@ export function BlogListPage() {
                     className="group flex flex-col rounded-2xl border border-[#E5E7EB] bg-white overflow-hidden hover:border-[#2A5FA5] hover:shadow-md transition-all duration-300"
                   >
                     <Link
-                      to={`/blog/${post.slug}`}
+                      to={`/blog/${post.slug}/`}
                       className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden block"
                     >
                       <img
@@ -236,7 +236,7 @@ export function BlogListPage() {
                         </div>
 
                         <h3 className="font-serif text-lg sm:text-xl font-bold text-[#0B1220] group-hover:text-[#2A5FA5] transition-colors leading-snug line-clamp-2">
-                          <Link to={`/blog/${post.slug}`}>
+                          <Link to={`/blog/${post.slug}/`}>
                             {post.title}
                           </Link>
                         </h3>
@@ -256,7 +256,7 @@ export function BlogListPage() {
                         </div>
 
                         <Link
-                          to={`/blog/${post.slug}`}
+                          to={`/blog/${post.slug}/`}
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#2A5FA5] group-hover:text-[#1E4680] transition-colors"
                         >
                           <span>Ler artigo</span>
@@ -289,7 +289,7 @@ export function BlogListPage() {
                 Solicitar Cotação de Projeto
               </a>
               <Link
-                to="/portfolio"
+                to="/portfolio/"
                 className="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-[#0B1220] border border-[#E5E7EB] text-xs font-semibold transition-colors"
               >
                 Conhecer Projetos Realizados

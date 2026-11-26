@@ -8,6 +8,7 @@ import { BudgetFormSection } from './BudgetFormSection';
 import { SEO } from './SEO';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
+import { formatCanonicalUrl } from '../constants/site';
 
 interface SolutionPageTemplateProps {
   solution: SolutionData;
@@ -20,7 +21,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
       <SEO
         title={solution.title}
         description={solution.metaDescription}
-        canonicalPath={solution.path}
+        canonicalPath={`${solution.path.replace(/\/+$/, '')}/`}
         ogImage={solution.heroImage}
         schema={{
           '@context': 'https://schema.org',
@@ -31,7 +32,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
             '@type': 'LocalBusiness',
             name: companyData.name,
             telephone: companyData.telephone,
-            url: companyData.websiteUrl,
+            url: formatCanonicalUrl('/'),
           },
           areaServed: 'Brasil',
           serviceType: solution.h1,
@@ -210,7 +211,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
                   </h2>
                 </div>
                 <Link
-                  to="/portfolio"
+                  to="/portfolio/"
                   className="text-xs font-semibold text-[#2A5FA5] hover:underline flex items-center gap-1"
                 >
                   <span>Ver todo o portfólio</span>
@@ -222,7 +223,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
                 {relatedProjects.slice(0, 3).map((proj) => (
                   <Link
                     key={proj.id}
-                    to={`/portfolio/${proj.slug}`}
+                    to={`/portfolio/${proj.slug}/`}
                     className="group rounded-xl border border-[#E5E7EB] overflow-hidden bg-white hover:border-[#2A5FA5] transition-all hover:shadow-xs"
                   >
                     <div className="aspect-16/10 bg-[#F7F8FA] overflow-hidden">

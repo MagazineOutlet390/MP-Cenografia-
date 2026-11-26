@@ -35,7 +35,7 @@ export function SobrePage() {
       <SEO
         title="Sobre a MP Cenografia | Fabricante de Fibra de Vidro e Cenografia"
         description="Conheça a história, infraestrutura e capacidade fabril da MP Cenografia. Mais de 18 anos produzindo peças sob encomenda com rigor técnico e acabamento premium."
-        canonicalPath="/sobre"
+        canonicalPath="/sobre/"
       />
 
       <div className="pt-24 pb-16 bg-white">

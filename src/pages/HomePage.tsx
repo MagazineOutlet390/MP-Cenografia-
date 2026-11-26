@@ -12,6 +12,7 @@ import { FAQSection } from '../components/FAQSection';
 import { WhereWeAreSection } from '../components/WhereWeAreSection';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
+import { formatCanonicalUrl } from '../constants/site';
 
 export function HomePage() {
   return (
@@ -26,7 +27,7 @@ export function HomePage() {
           '@type': 'LocalBusiness',
           name: companyData.name,
           legalName: companyData.name,
-          url: companyData.websiteUrl,
+          url: formatCanonicalUrl('/'),
           telephone: companyData.telephone,
           email: companyData.email,
           description: companyData.tagline,

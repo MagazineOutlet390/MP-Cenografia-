@@ -54,7 +54,7 @@ export function FactorySeoSection() {
 
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <Link
-                to="/contato#orcamento"
+                to="/contato/#orcamento"
                 className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-semibold text-white bg-[#2A5FA5] hover:bg-[#1E4680] rounded-lg transition-colors shadow-xs"
               >
                 <span>Solicitar orçamento com a fábrica</span>
@@ -62,7 +62,7 @@ export function FactorySeoSection() {
               </Link>
 
               <Link
-                to="/sobre"
+                to="/sobre/"
                 className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B1220] hover:text-[#2A5FA5] transition-colors py-2"
               >
                 <span>Conhecer nossa infraestrutura</span>

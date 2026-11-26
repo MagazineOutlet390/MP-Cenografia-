@@ -49,7 +49,9 @@ function renderInline(text: string): React.ReactNode {
       const linkText = match[2];
       const linkUrl = match[3];
       if (linkUrl.startsWith('/')) {
-        const targetPath = linkUrl.length > 1 && linkUrl.endsWith('/') ? linkUrl.slice(0, -1) : linkUrl;
+        const [rawPath, hashPart] = linkUrl.split('#');
+        const normalizedPath = rawPath === '/' ? '/' : `${rawPath.replace(/\/+$/, '')}/`;
+        const targetPath = hashPart ? `${normalizedPath}#${hashPart}` : normalizedPath;
         parts.push(
           <Link
             key={match.index}
@@ -265,7 +267,7 @@ export function BlogDetailPage() {
         <h1 className="font-serif text-3xl font-bold text-[#0B1220]">Artigo não encontrado</h1>
         <p className="text-sm text-[#64748B]">O conteúdo solicitado não foi encontrado no blog da MP Cenografia.</p>
         <Link
-          to="/blog"
+          to="/blog/"
           className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#2A5FA5] rounded-lg shadow-sm hover:bg-[#1E4680] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -334,7 +336,7 @@ export function BlogDetailPage() {
           
           <Breadcrumbs
             items={[
-              { label: 'Blog', path: '/blog' },
+              { label: 'Blog', path: '/blog/' },
               { label: post.title },
             ]}
           />
@@ -609,7 +611,7 @@ export function BlogDetailPage() {
                 <ul className="space-y-2 text-xs">
                   <li>
                     <Link
-                      to="/esculturas-em-fibra-de-vidro"
+                      to="/esculturas-em-fibra-de-vidro/"
                       className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F7F8FA] text-[#334155] hover:text-[#2A5FA5] transition-colors"
                     >
                       <span className="font-medium">Esculturas e Animais Realistas</span>
@@ -618,7 +620,7 @@ export function BlogDetailPage() {
                   </li>
                   <li>
                     <Link
-                      to="/cenografia-em-fibra-de-vidro"
+                      to="/cenografia-em-fibra-de-vidro/"
                       className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F7F8FA] text-[#334155] hover:text-[#2A5FA5] transition-colors"
                     >
                       <span className="font-medium">Cenografia para Eventos & Shoppings</span>
@@ -627,7 +629,7 @@ export function BlogDetailPage() {
                   </li>
                   <li>
                     <Link
-                      to="/pecas-sazonais-em-fibra-de-vidro"
+                      to="/pecas-sazonais-em-fibra-de-vidro/"
                       className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F7F8FA] text-[#334155] hover:text-[#2A5FA5] transition-colors"
                     >
                       <span className="font-medium">Peças Sazonais (Páscoa e Natal)</span>
@@ -636,7 +638,7 @@ export function BlogDetailPage() {
                   </li>
                   <li>
                     <Link
-                      to="/pecas-tecnicas-em-fibra-de-vidro"
+                      to="/pecas-tecnicas-em-fibra-de-vidro/"
                       className="flex items-center justify-between p-2.5 rounded-lg hover:bg-[#F7F8FA] text-[#334155] hover:text-[#2A5FA5] transition-colors"
                     >
                       <span className="font-medium">Peças Técnicas e Carenagens Industriais</span>
@@ -663,7 +665,7 @@ export function BlogDetailPage() {
                   </h3>
                 </div>
                 <Link
-                  to="/blog"
+                  to="/blog/"
                   className="inline-flex items-center gap-1 text-xs font-semibold text-[#2A5FA5] hover:text-[#1E4680]"
                 >
                   <span>Ver todos os artigos</span>
@@ -675,7 +677,7 @@ export function BlogDetailPage() {
                 {relatedPosts.map((r) => (
                   <Link
                     key={r.id}
-                    to={`/blog/${r.slug}`}
+                    to={`/blog/${r.slug}/`}
                     className="p-5 rounded-2xl border border-[#E5E7EB] bg-white hover:border-[#2A5FA5] hover:shadow-md transition-all block group flex flex-col justify-between"
                   >
                     <div className="space-y-3">

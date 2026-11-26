@@ -30,7 +30,7 @@ export function InfinitePortfolioCarousel() {
 
           <div>
             <Link
-              to="/portfolio"
+              to="/portfolio/"
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-semibold text-[#0B1220] hover:text-[#2A5FA5] border border-[#E5E7EB] hover:border-[#2A5FA5] rounded-lg transition-colors bg-white shadow-2xs whitespace-nowrap"
             >
               <span>Ver galeria completa</span>
@@ -49,7 +49,7 @@ export function InfinitePortfolioCarousel() {
             {duplicatedRow1.map((project, idx) => (
               <Link
                 key={`row1-${project.id}-${idx}`}
-                to={`/portfolio/${project.slug}`}
+                to={`/portfolio/${project.slug}/`}
                 className="group relative w-72 sm:w-88 md:w-96 shrink-0 rounded-xl border border-[#E5E7EB] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#2A5FA5] transition-all"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">
@@ -88,7 +88,7 @@ export function InfinitePortfolioCarousel() {
             {duplicatedRow2.map((project, idx) => (
               <Link
                 key={`row2-${project.id}-${idx}`}
-                to={`/portfolio/${project.slug}`}
+                to={`/portfolio/${project.slug}/`}
                 className="group relative w-72 sm:w-88 md:w-96 shrink-0 rounded-xl border border-[#E5E7EB] bg-white overflow-hidden shadow-xs hover:shadow-md hover:border-[#2A5FA5] transition-all"
               >
                 <div className="relative aspect-16/10 w-full bg-[#F7F8FA] overflow-hidden">

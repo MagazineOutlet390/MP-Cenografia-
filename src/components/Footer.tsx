@@ -38,7 +38,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm text-[#64748B]">
               <li>
                 <Link
-                  to="/esculturas-em-fibra-de-vidro"
+                  to="/esculturas-em-fibra-de-vidro/"
                   className="hover:text-[#2A5FA5] transition-colors"
                 >
                   Esculturas em Fibra
@@ -46,7 +46,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/cenografia-em-fibra-de-vidro"
+                  to="/cenografia-em-fibra-de-vidro/"
                   className="hover:text-[#2A5FA5] transition-colors"
                 >
                   Cenografia em Fibra
@@ -54,7 +54,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/pecas-sazonais-em-fibra-de-vidro"
+                  to="/pecas-sazonais-em-fibra-de-vidro/"
                   className="hover:text-[#2A5FA5] transition-colors"
                 >
                   Peças Sazonais (Páscoa, Natal, Carnaval)
@@ -62,7 +62,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  to="/pecas-tecnicas-em-fibra-de-vidro"
+                  to="/pecas-tecnicas-em-fibra-de-vidro/"
                   className="hover:text-[#2A5FA5] transition-colors"
                 >
                   Peças Técnicas Industriais
@@ -83,22 +83,22 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio" className="hover:text-[#2A5FA5] transition-colors">
+                <Link to="/portfolio/" className="hover:text-[#2A5FA5] transition-colors">
                   Portfólio de Projetos
                 </Link>
               </li>
               <li>
-                <Link to="/blog" className="hover:text-[#2A5FA5] transition-colors">
+                <Link to="/blog/" className="hover:text-[#2A5FA5] transition-colors">
                   Blog e Conhecimento Técnico
                 </Link>
               </li>
               <li>
-                <Link to="/sobre" className="hover:text-[#2A5FA5] transition-colors">
+                <Link to="/sobre/" className="hover:text-[#2A5FA5] transition-colors">
                   Sobre a Empresa
                 </Link>
               </li>
               <li>
-                <Link to="/contato" className="hover:text-[#2A5FA5] transition-colors">
+                <Link to="/contato/" className="hover:text-[#2A5FA5] transition-colors">
                   Contato e Localização
                 </Link>
               </li>
@@ -153,7 +153,7 @@ export function Footer() {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#64748B]">
           <p>© {currentYear} MP Cenografia. Todos os direitos reservados.</p>
           <div className="flex items-center gap-6">
-            <Link to="/contato" className="hover:text-[#0B1220] transition-colors">
+            <Link to="/contato/" className="hover:text-[#0B1220] transition-colors">
               Solicitar Orçamento
             </Link>
             <span aria-hidden="true">·</span>

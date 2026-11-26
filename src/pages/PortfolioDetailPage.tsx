@@ -8,6 +8,7 @@ import { SEO } from '../components/SEO';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
 import { trackWhatsAppClick } from '../lib/gtm';
+import { formatAbsoluteImageUrl, formatCanonicalUrl } from '../constants/site';
 
 export function PortfolioDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -44,7 +45,7 @@ export function PortfolioDetailPage() {
         <h1 className="font-serif text-3xl font-bold text-[#0B1220]">Projeto não encontrado</h1>
         <p className="text-sm text-[#64748B]">O projeto solicitado não foi localizado em nossa base.</p>
         <Link
-          to="/portfolio"
+          to="/portfolio/"
           className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold text-white bg-[#2A5FA5] rounded-lg"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -59,8 +60,20 @@ export function PortfolioDetailPage() {
       <SEO
         title={`${project.title} | MP Cenografia`}
         description={project.summary}
-        canonicalPath={`/portfolio/${project.slug}`}
+        canonicalPath={`/portfolio/${project.slug}/`}
         ogImage={project.image}
+        schema={{
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          description: project.description,
+          image: formatAbsoluteImageUrl(project.image),
+          creator: {
+            '@type': 'Organization',
+            name: companyData.name,
+            url: formatCanonicalUrl('/'),
+          },
+        }}
       />
 
       <div className="pt-24 pb-16 bg-white">
@@ -68,7 +81,7 @@ export function PortfolioDetailPage() {
           
           <Breadcrumbs
             items={[
-              { label: 'Portfólio', path: '/portfolio' },
+              { label: 'Portfólio', path: '/portfolio/' },
               { label: project.title },
             ]}
           />
@@ -205,7 +218,7 @@ export function PortfolioDetailPage() {
                   </h2>
                 </div>
                 <Link
-                  to="/portfolio"
+                  to="/portfolio/"
                   className="text-xs font-semibold text-[#2A5FA5] hover:underline flex items-center gap-1"
                 >
                   <span>Ver galeria</span>
@@ -217,7 +230,7 @@ export function PortfolioDetailPage() {
                 {relatedProjects.map((p) => (
                   <Link
                     key={p.id}
-                    to={`/portfolio/${p.slug}`}
+                    to={`/portfolio/${p.slug}/`}
                     className="group rounded-xl border border-[#E5E7EB] overflow-hidden bg-white hover:border-[#2A5FA5] transition-all hover:shadow-xs"
                   >
                     <div className="aspect-16/10 bg-[#F7F8FA] overflow-hidden">

@@ -191,15 +191,9 @@ function injectMetadata(htmlTemplate: string, meta: RouteMeta): string {
     `<meta name="description" content="${meta.description}" />`
   );
 
-  // 3. Canonical
-  if (html.includes('rel="canonical"')) {
-    html = html.replace(
-      /<link\s+rel="canonical"\s+href=".*?"\s*\/?>/i,
-      `<link rel="canonical" href="${canonicalUrl}" />`
-    );
-  } else {
-    html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
-  }
+  // 3. Canonical (garante única tag canonical sem duplicatas)
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  html = html.replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n</head>`);
 
   // 4. OpenGraph
   html = html.replace(
@@ -264,6 +258,22 @@ function injectMetadata(htmlTemplate: string, meta: RouteMeta): string {
   return html;
 }
 
+function buildSpaFallbackHtml(baseHtml: string): string {
+  let html = baseHtml;
+  html = html.replace(/<link\s+rel="canonical"[^>]*>\s*/gi, '');
+  html = html.replace(/<meta\s+property="og:url"[^>]*>\s*/gi, '');
+  html = html.replace(/<script id="seo-schema-json".*?<\/script>\s*/gs, '');
+  return html;
+}
+
+function buildNotFoundHtml(baseHtml: string): string {
+  let html = buildSpaFallbackHtml(baseHtml);
+  html = html.replace(/<title>.*?<\/title>/i, '<title>Página não encontrada | MP Cenografia</title>');
+  html = html.replace(/<meta\s+name="robots"[^>]*>\s*/gi, '');
+  html = html.replace('</head>', '  <meta name="robots" content="noindex, nofollow" />\n  </head>');
+  return html;
+}
+
 function run() {
   const indexHtmlPath = path.join(distDir, 'index.html');
   if (!fs.existsSync(indexHtmlPath)) {
@@ -294,14 +304,14 @@ function run() {
   }
 
   // Cloudflare Pages Native SPA routing support:
-  // Cloudflare Pages natively uses 200.html as the 200 OK fallback for any unmatched routes.
-  // This eliminates the need for `/* /index.html 200` in _redirects which triggers Cloudflare's
-  // infinite loop detection (Error 10021).
+  // 200.html serves as SPA fallback shell without hardcoded canonical '/',
+  // while 404.html is marked noindex without canonical '/' so fallback/error shells
+  // never compete with or emit duplicate canonical signals for https://mpcenografia.com/.
   const spaFallbackPath = path.join(distDir, '200.html');
   const errorFallbackPath = path.join(distDir, '404.html');
-  fs.copyFileSync(indexHtmlPath, spaFallbackPath);
-  fs.copyFileSync(indexHtmlPath, errorFallbackPath);
-  console.log('Generated dist/200.html (Cloudflare Pages native SPA fallback) and dist/404.html.');
+  fs.writeFileSync(spaFallbackPath, buildSpaFallbackHtml(baseHtml), 'utf-8');
+  fs.writeFileSync(errorFallbackPath, buildNotFoundHtml(baseHtml), 'utf-8');
+  console.log('Generated dist/200.html (SPA fallback) and dist/404.html (noindex, without canonical /).');
 
   // Ensure no conflicting _redirects file exists in dist
   const distRedirects = path.join(distDir, '_redirects');

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -16,6 +17,18 @@ import { ContatoPage } from './pages/ContatoPage';
 import { ArrowLeft } from 'lucide-react';
 
 function NotFoundPage() {
+  useEffect(() => {
+    document.title = 'Página não encontrada | MP Cenografia';
+    document.querySelectorAll('link[rel="canonical"]').forEach((node) => node.remove());
+    let robotsMeta = document.querySelector('meta[name="robots"]');
+    if (!robotsMeta) {
+      robotsMeta = document.createElement('meta');
+      robotsMeta.setAttribute('name', 'robots');
+      document.head.appendChild(robotsMeta);
+    }
+    robotsMeta.setAttribute('content', 'noindex, nofollow');
+  }, []);
+
   return (
     <div className="pt-36 pb-24 text-center min-h-[70vh] flex flex-col items-center justify-center space-y-4 px-4 bg-white">
       <span className="font-mono text-xs font-bold text-[#2A5FA5] uppercase tracking-wider">

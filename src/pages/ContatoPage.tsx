@@ -13,7 +13,7 @@ export function ContatoPage() {
       <SEO
         title="Contato e Orçamentos | MP Cenografia"
         description="Fale diretamente com os especialistas da MP Cenografia. Solicite propostas comerciais para esculturas, cenografia e peças técnicas em fibra de vidro."
-        canonicalPath="/contato"
+        canonicalPath="/contato/"
       />
 
       <div className="pt-24 pb-12 bg-white">

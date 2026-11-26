@@ -24,14 +24,17 @@ export function Navbar() {
   }, [location.pathname]);
 
   const solutions = [
-    { name: 'Esculturas em Fibra de Vidro', path: '/esculturas-em-fibra-de-vidro' },
-    { name: 'Cenografia em Fibra de Vidro', path: '/cenografia-em-fibra-de-vidro' },
-    { name: 'Peças Sazonais (Páscoa, Carnaval, Natal)', path: '/pecas-sazonais-em-fibra-de-vidro' },
-    { name: 'Peças Técnicas em Fibra de Vidro', path: '/pecas-tecnicas-em-fibra-de-vidro' },
+    { name: 'Esculturas em Fibra de Vidro', path: '/esculturas-em-fibra-de-vidro/' },
+    { name: 'Cenografia em Fibra de Vidro', path: '/cenografia-em-fibra-de-vidro/' },
+    { name: 'Peças Sazonais (Páscoa, Carnaval, Natal)', path: '/pecas-sazonais-em-fibra-de-vidro/' },
+    { name: 'Peças Técnicas em Fibra de Vidro', path: '/pecas-tecnicas-em-fibra-de-vidro/' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
-  const isSolutionActive = solutions.some((s) => s.path === location.pathname);
+  const normalizePath = (p: string) => (p === '/' ? '/' : p.replace(/\/+$/, ''));
+  const isActive = (path: string) => normalizePath(location.pathname) === normalizePath(path);
+  const isSolutionActive = solutions.some(
+    (s) => normalizePath(s.path) === normalizePath(location.pathname)
+  );
 
   return (
     <header
@@ -107,36 +110,36 @@ export function Navbar() {
             </div>
 
             <Link
-              to="/portfolio"
+              to="/portfolio/"
               className={`transition-colors whitespace-nowrap hover:text-[#2A5FA5] ${
-                isActive('/portfolio') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
+                isActive('/portfolio/') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
               }`}
             >
               Portfólio
             </Link>
 
             <Link
-              to="/blog"
+              to="/blog/"
               className={`transition-colors whitespace-nowrap hover:text-[#2A5FA5] ${
-                isActive('/blog') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
+                isActive('/blog/') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
               }`}
             >
               Blog
             </Link>
 
             <Link
-              to="/sobre"
+              to="/sobre/"
               className={`transition-colors whitespace-nowrap hover:text-[#2A5FA5] ${
-                isActive('/sobre') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
+                isActive('/sobre/') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
               }`}
             >
               Sobre
             </Link>
 
             <Link
-              to="/contato"
+              to="/contato/"
               className={`transition-colors whitespace-nowrap hover:text-[#2A5FA5] ${
-                isActive('/contato') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
+                isActive('/contato/') ? 'text-[#2A5FA5] font-semibold' : 'text-[#0B1220]'
               }`}
             >
               Contato
@@ -146,7 +149,7 @@ export function Navbar() {
           {/* Zone 3: Primary Action CTA */}
           <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
-              to="/contato#orcamento"
+              to="/contato/#orcamento"
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-medium text-white bg-[#2A5FA5] hover:bg-[#1E4680] active:scale-[0.99] rounded-lg transition-all shadow-xs whitespace-nowrap"
             >
               <span>Solicitar orçamento</span>
@@ -196,36 +199,36 @@ export function Navbar() {
           </div>
 
           <Link
-            to="/portfolio"
-            className={`block py-2 text-base font-medium ${isActive('/portfolio') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
+            to="/portfolio/"
+            className={`block py-2 text-base font-medium ${isActive('/portfolio/') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
           >
             Portfólio
           </Link>
 
           <Link
-            to="/blog"
-            className={`block py-2 text-base font-medium ${isActive('/blog') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
+            to="/blog/"
+            className={`block py-2 text-base font-medium ${isActive('/blog/') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
           >
             Blog
           </Link>
 
           <Link
-            to="/sobre"
-            className={`block py-2 text-base font-medium ${isActive('/sobre') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
+            to="/sobre/"
+            className={`block py-2 text-base font-medium ${isActive('/sobre/') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
           >
             Sobre
           </Link>
 
           <Link
-            to="/contato"
-            className={`block py-2 text-base font-medium ${isActive('/contato') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
+            to="/contato/"
+            className={`block py-2 text-base font-medium ${isActive('/contato/') ? 'text-[#2A5FA5]' : 'text-[#0B1220]'}`}
           >
             Contato
           </Link>
 
           <div className="pt-3">
             <Link
-              to="/contato#orcamento"
+              to="/contato/#orcamento"
               className="flex items-center justify-center gap-2 w-full py-3 text-sm font-semibold text-white bg-[#2A5FA5] rounded-lg shadow-xs"
             >
               <span>Solicitar orçamento</span>
