@@ -160,6 +160,31 @@ export function Footer() {
             <span className="text-[#94A3B8]">Fabricação sob medida em PRFV</span>
           </div>
         </div>
+
+        {/* Institutional Agency Signature */}
+        <div className="mt-6 pt-6 border-t border-[#E5E7EB]/70 flex items-center justify-center text-center">
+          <p className="inline-flex flex-wrap items-center justify-center gap-2 text-xs text-[#64748B]">
+            <span>Desenvolvido por</span>
+            <a
+              href="https://auditoriaseo.com.br/"
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              aria-label="Auditoria SEO — Acessar site oficial da agência (abre em nova aba)"
+              className="group inline-flex items-center gap-1.5 font-semibold text-[#0B1220] hover:text-[#2A5FA5] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A5FA5] rounded-sm"
+            >
+              <img
+                src="/assets/auditoria-seo-logo.svg"
+                alt=""
+                width={20}
+                height={20}
+                loading="lazy"
+                decoding="async"
+                className="w-5 h-5 shrink-0 rounded-[5px] shadow-2xs transition-transform duration-200 group-hover:scale-105"
+              />
+              <span>Auditoria SEO</span>
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   );
