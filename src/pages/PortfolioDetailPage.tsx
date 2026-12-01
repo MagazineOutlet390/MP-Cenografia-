@@ -6,7 +6,7 @@ import { SEO } from '../components/SEO';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from '../components/WhatsAppLink';
 import { getProjectSeo } from '../lib/seoConfig';
 
 export function PortfolioDetailPage() {
@@ -112,18 +112,16 @@ export function PortfolioDetailPage() {
 
               {/* Direct WhatsApp Quote Button */}
               <div className="pt-4">
-                <a
+                <WhatsAppLink
                   href={`https://wa.me/${companyData.whatsapp}?text=${encodeURIComponent(
                     `Olá, tenho interesse em um projeto similar a: ${project.title}`
                   )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('conteudo')}
+                  location="conteudo"
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-semibold rounded-lg shadow-xs transition-all"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Orçar Projeto Semelhante no WhatsApp</span>
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
 

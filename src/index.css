@@ -89,10 +89,34 @@
   }
 }
 
+/* Subtle outer pulse ring for WhatsApp floating button */
+@keyframes whatsapp-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  70% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.34);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsapp-pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-infinite-scroll,
   .animate-infinite-scroll-reverse {
     animation: none !important;
+  }
+  .whatsapp-pulse-ring {
+    animation: none !important;
+    opacity: 0 !important;
   }
   * {
     animation-duration: 0.01ms !important;

@@ -192,6 +192,7 @@ Solicitação recebida pelo formulário de orçamento do site.`;
                   href={preparedUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-whatsapp-track="false"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
                 >
                   <MessageCircle className="w-5 h-5 fill-white" />

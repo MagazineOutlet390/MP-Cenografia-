@@ -5,7 +5,7 @@ import { GoogleReviews } from '../components/GoogleReviews';
 import { WhereWeAreSection } from '../components/WhereWeAreSection';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from '../components/WhatsAppLink';
 import { getContatoSeo } from '../lib/seoConfig';
 
 export function ContatoPage() {
@@ -57,16 +57,14 @@ export function ContatoPage() {
                   Atendimento ágil para dúvidas técnicas e envio de arquivos de referência.
                 </p>
               </div>
-              <a
+              <WhatsAppLink
                 href={companyData.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick('contato')}
+                location="contato"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2A5FA5] hover:underline"
               >
                 <span>{companyData.whatsappFormatted}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              </WhatsAppLink>
             </div>
 
             {/* Email */}

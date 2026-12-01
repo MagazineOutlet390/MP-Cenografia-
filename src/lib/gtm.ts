@@ -1,12 +1,42 @@
 /**
- * Utilitário de Rastreamento do Google Tag Manager (GTM-5CDLZ6V3)
- * Dispara eventos para o window.dataLayer sem envio de dados pessoais (PII).
+ * Utilitário centralizado de rastreamento do Google Tag Manager (GTM-5CDLZ6V3).
+ * Dispara eventos padronizados para o window.dataLayer sem envio de dados pessoais (PII).
  */
+
+export type WhatsAppButtonLocation =
+  | 'hero'
+  | 'header'
+  | 'flutuante'
+  | 'localizacao'
+  | 'footer'
+  | 'contato'
+  | 'conteudo';
+
+interface WaTrackingState {
+  trackedEvents: WeakSet<Event>;
+  lastByElement: WeakMap<Element, number>;
+  bound: boolean;
+}
 
 declare global {
   interface Window {
     dataLayer: Array<Record<string, unknown>>;
+    __mpGtmWaState?: WaTrackingState;
   }
+}
+
+function getWaTrackingState(): WaTrackingState | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+  if (!window.__mpGtmWaState) {
+    window.__mpGtmWaState = {
+      trackedEvents: new WeakSet<Event>(),
+      lastByElement: new WeakMap<Element, number>(),
+      bound: false,
+    };
+  }
+  return window.__mpGtmWaState;
 }
 
 /**
@@ -32,21 +62,58 @@ export function pushToDataLayer(eventPayload: Record<string, unknown>): void {
   }
 }
 
-let lastWhatsAppClickTime = 0;
+/**
+ * Verifica se uma URL aponta para canais WhatsApp
+ */
+export function isWhatsAppHref(href?: string | null): boolean {
+  if (!href) return false;
+  const normalized = href.trim().toLowerCase();
+  return (
+    normalized.includes('wa.me/') ||
+    normalized.includes('wa.me?') ||
+    normalized.includes('api.whatsapp.com') ||
+    normalized.includes('whatsapp.com/send') ||
+    normalized.startsWith('whatsapp:')
+  );
+}
+
+const CLICK_DEBOUNCE_MS = 350;
+let lastFallbackClickTime = 0;
 let lastLeadTime = 0;
 
 /**
  * Evento: whatsapp_click
- * Registra cliques em botões e links que direcionam ao WhatsApp em qualquer página.
- * @param buttonLocation Identificador amigável da posição do botão ('hero', 'header', 'conteudo', 'footer', 'contato', 'flutuante')
+ * Registra cliques em botões e links diretos que direcionam ao WhatsApp em qualquer página,
+ * com deduplicação por evento nativo (compartilhada com o listener global pré-hidratação)
+ * e proteção contra duplo clique acidental no mesmo elemento.
  */
-export function trackWhatsAppClick(buttonLocation: string): void {
+export function trackWhatsAppClick(
+  buttonLocation: WhatsAppButtonLocation,
+  sourceEvent?: Event,
+  sourceElement?: Element | null
+): void {
+  const state = getWaTrackingState();
   const now = Date.now();
-  // Evita disparos duplicados para cliques acidentais rápidos
-  if (now - lastWhatsAppClickTime < 350) {
-    return;
+
+  if (state && sourceEvent) {
+    if (state.trackedEvents.has(sourceEvent)) {
+      return;
+    }
+    state.trackedEvents.add(sourceEvent);
   }
-  lastWhatsAppClickTime = now;
+
+  if (state && sourceElement) {
+    const lastElementTime = state.lastByElement.get(sourceElement) ?? 0;
+    if (now - lastElementTime < CLICK_DEBOUNCE_MS) {
+      return;
+    }
+    state.lastByElement.set(sourceElement, now);
+  } else if (!sourceElement) {
+    if (now - lastFallbackClickTime < CLICK_DEBOUNCE_MS) {
+      return;
+    }
+    lastFallbackClickTime = now;
+  }
 
   pushToDataLayer({
     event: 'whatsapp_click',

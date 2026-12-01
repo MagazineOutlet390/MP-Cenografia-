@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from './WhatsAppLink';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -111,16 +111,14 @@ export function Footer() {
               Fale Conosco
             </h2>
             <div className="space-y-2 text-sm text-[#64748B]">
-              <a
+              <WhatsAppLink
                 href={companyData.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick('footer')}
+                location="footer"
                 className="flex items-center gap-2 hover:text-[#2A5FA5] transition-colors"
               >
                 <Phone className="w-4 h-4 text-[#2A5FA5] shrink-0" />
                 <span>{companyData.whatsappFormatted}</span>
-              </a>
+              </WhatsAppLink>
               <a
                 href={`mailto:${companyData.email}`}
                 className="flex items-center gap-2 hover:text-[#2A5FA5] transition-colors"

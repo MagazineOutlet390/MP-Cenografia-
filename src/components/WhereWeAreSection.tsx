@@ -1,6 +1,6 @@
 import { MapPin, Phone, Mail, Clock, ArrowUpRight, Navigation } from 'lucide-react';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from './WhatsAppLink';
 
 interface WhereWeAreSectionProps {
   className?: string;
@@ -53,15 +53,13 @@ export function WhereWeAreSection({ className = '' }: WhereWeAreSectionProps) {
                 <Phone className="w-5 h-5 text-[#2A5FA5] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-xs font-semibold text-[#0B1220]">Telefone e WhatsApp</p>
-                  <a
+                  <WhatsAppLink
                     href={companyData.whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick('contato')}
-                    className="text-xs text-[#2A5FA5] hover:underline"
+                    location="localizacao"
+                    className="inline-block text-xs text-[#2A5FA5] hover:underline"
                   >
                     {companyData.whatsappFormatted}
-                  </a>
+                  </WhatsAppLink>
                 </div>
               </div>
 

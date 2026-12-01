@@ -8,6 +8,66 @@
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
     })(window,document,'script','dataLayer','GTM-5CDLZ6V3');</script>
     <!-- End Google Tag Manager -->
+    <!-- Delegated pre-hydration fallback for direct WhatsApp links (deduplicated with React) -->
+    <script>
+      (function () {
+        var state = window.__mpGtmWaState || {
+          trackedEvents: new WeakSet(),
+          lastByElement: new WeakMap(),
+          bound: false
+        };
+        window.__mpGtmWaState = state;
+        if (state.bound) return;
+        state.bound = true;
+
+        function isWaUrl(href) {
+          if (!href) return false;
+          var h = href.trim().toLowerCase();
+          return (
+            h.indexOf('wa.me/') !== -1 ||
+            h.indexOf('wa.me?') !== -1 ||
+            h.indexOf('api.whatsapp.com') !== -1 ||
+            h.indexOf('whatsapp.com/send') !== -1 ||
+            h.indexOf('whatsapp:') === 0
+          );
+        }
+
+        function resolveLocation(anchor) {
+          var explicit = anchor.getAttribute('data-whatsapp-location');
+          if (explicit) return explicit;
+          if (anchor.closest('footer')) return 'footer';
+          if (anchor.closest('header')) return 'header';
+          return 'conteudo';
+        }
+
+        function handleWaDelegated(event) {
+          if (event.type === 'auxclick' && event.button !== 1) return;
+          var target = event.target;
+          if (!target || !target.closest) return;
+          var anchor = target.closest('a[href]');
+          if (!anchor) return;
+          if (anchor.getAttribute('data-whatsapp-track') === 'false') return;
+          if (!isWaUrl(anchor.getAttribute('href'))) return;
+          if (state.trackedEvents.has(event)) return;
+
+          var now = Date.now();
+          var last = state.lastByElement.get(anchor) || 0;
+          if (now - last < 350) return;
+
+          state.trackedEvents.add(event);
+          state.lastByElement.set(anchor, now);
+
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'whatsapp_click',
+            button_location: resolveLocation(anchor)
+          });
+        }
+
+        document.addEventListener('click', handleWaDelegated, false);
+        document.addEventListener('auxclick', handleWaDelegated, false);
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>MP Cenografia | Fabricação de Peças em Fibra de Vidro</title>

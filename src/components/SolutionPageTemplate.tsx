@@ -8,7 +8,7 @@ import { BudgetFormSection } from './BudgetFormSection';
 import { SEO } from './SEO';
 import { OptimizedImage } from './OptimizedImage';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from './WhatsAppLink';
 import { getSolutionSeo } from '../lib/seoConfig';
 
 interface SolutionPageTemplateProps {
@@ -66,18 +66,16 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-4">
-                <a
+                <WhatsAppLink
                   href={`https://wa.me/${companyData.whatsapp}?text=${encodeURIComponent(
                     `Olá, tenho interesse na solução de: ${solution.h1}`
                   )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWhatsAppClick('conteudo')}
+                  location="conteudo"
                   className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#2A5FA5] hover:bg-[#1E4680] text-white text-sm font-semibold rounded-lg shadow-xs transition-all"
                 >
                   <MessageCircle className="w-4 h-4 fill-white" />
                   <span>Consultar Viabilidade Técnica</span>
-                </a>
+                </WhatsAppLink>
 
                 <a
                   href="#orcamento"

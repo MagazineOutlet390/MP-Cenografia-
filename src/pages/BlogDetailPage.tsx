@@ -20,7 +20,8 @@ import { SEO } from '../components/SEO';
 import { OptimizedImage } from '../components/OptimizedImage';
 import { BudgetFormSection } from '../components/BudgetFormSection';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { isWhatsAppHref } from '../lib/gtm';
+import { WhatsAppLink } from '../components/WhatsAppLink';
 import { getBlogPostSeo } from '../lib/seoConfig';
 
 // Helper to slugify heading text for anchor links
@@ -61,15 +62,24 @@ function renderInline(text: string): React.ReactNode {
             {linkText}
           </Link>
         );
+      } else if (isWhatsAppHref(linkUrl)) {
+        parts.push(
+          <WhatsAppLink
+            key={match.index}
+            href={linkUrl}
+            location="conteudo"
+            className="text-[#2A5FA5] font-semibold underline decoration-[#2A5FA5]/30 hover:decoration-[#2A5FA5] hover:text-[#1E4680] transition-colors"
+          >
+            {linkText}
+          </WhatsAppLink>
+        );
       } else {
-        const isWhatsApp = linkUrl.includes('wa.me') || linkUrl.includes('whatsapp');
         parts.push(
           <a
             key={match.index}
             href={linkUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={isWhatsApp ? () => trackWhatsAppClick('conteudo') : undefined}
             className="text-[#2A5FA5] font-semibold underline decoration-[#2A5FA5]/30 hover:decoration-[#2A5FA5] hover:text-[#1E4680] transition-colors"
           >
             {linkText}
@@ -504,16 +514,14 @@ export function BlogDetailPage() {
                   </nav>
 
                   <div className="pt-4 border-t border-[#E5E7EB]">
-                    <a
+                    <WhatsAppLink
                       href={companyData.whatsappLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick('conteudo')}
+                      location="conteudo"
                       className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>Falar com Engenharia</span>
-                    </a>
+                    </WhatsAppLink>
                   </div>
                 </div>
               )}
@@ -530,16 +538,14 @@ export function BlogDetailPage() {
                   A MP Cenografia fabrica esculturas gigantes, cenografia para eventos e peças técnicas com entrega e logística especializada em todo o Brasil.
                 </p>
                 <div className="pt-2 space-y-2.5">
-                  <a
+                  <WhatsAppLink
                     href={companyData.whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackWhatsAppClick('conteudo')}
+                    location="conteudo"
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold uppercase tracking-wider transition-colors"
                   >
                     <MessageCircle className="w-4 h-4" />
                     <span>WhatsApp Direto</span>
-                  </a>
+                  </WhatsAppLink>
                   <a
                     href="#orcamento"
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors"

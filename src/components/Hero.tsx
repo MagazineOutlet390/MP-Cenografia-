@@ -3,7 +3,7 @@ import { MessageCircle, ArrowRight, Star } from 'lucide-react';
 import { HeroTypewriter } from './HeroTypewriter';
 import { OptimizedImage } from './OptimizedImage';
 import { companyData } from '../data/company';
-import { trackWhatsAppClick } from '../lib/gtm';
+import { WhatsAppLink } from './WhatsAppLink';
 
 export function Hero() {
   return (
@@ -36,16 +36,14 @@ export function Hero() {
 
             {/* Buttons */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-              <a
+              <WhatsAppLink
                 href={companyData.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => trackWhatsAppClick('hero')}
+                location="hero"
                 className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-white bg-[#2A5FA5] hover:bg-[#1E4680] rounded-lg shadow-sm transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A5FA5]"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
                 <span>Falar no WhatsApp</span>
-              </a>
+              </WhatsAppLink>
 
               <Link
                 to="/portfolio/"
