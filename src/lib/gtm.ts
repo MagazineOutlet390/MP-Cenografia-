@@ -20,6 +20,7 @@ interface WaTrackingState {
 
 declare global {
   interface Window {
+    mpAnalyticsAllowed?: boolean;
     dataLayer: Array<Record<string, unknown>>;
     __mpGtmWaState?: WaTrackingState;
   }
@@ -79,7 +80,7 @@ export function isWhatsAppHref(href?: string | null): boolean {
 
 const CLICK_DEBOUNCE_MS = 350;
 let lastFallbackClickTime = 0;
-let lastLeadTime = 0;
+
 
 /**
  * Evento: whatsapp_click
@@ -92,6 +93,7 @@ export function trackWhatsAppClick(
   sourceEvent?: Event,
   sourceElement?: Element | null
 ): void {
+  if (typeof window === 'undefined' || !window.mpAnalyticsAllowed) return;
   const state = getWaTrackingState();
   const now = Date.now();
 
@@ -118,23 +120,5 @@ export function trackWhatsAppClick(
   pushToDataLayer({
     event: 'whatsapp_click',
     button_location: buttonLocation,
-  });
-}
-
-/**
- * Evento: generate_lead
- * Registra envio com validação completa do formulário de orçamento/contato.
- * Disparado antes do redirecionamento para o WhatsApp, estritamente sem dados pessoais.
- */
-export function trackGenerateLead(): void {
-  const now = Date.now();
-  // Evita reenvio duplicado do evento em intervalo curto
-  if (now - lastLeadTime < 1000) {
-    return;
-  }
-  lastLeadTime = now;
-
-  pushToDataLayer({
-    event: 'generate_lead',
   });
 }
