@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
@@ -34,6 +34,10 @@ function renderRoutePage(key: RouteKey, preloadedPages?: PageComponentsMap) {
 }
 
 export function AppShell({ preloadedPages }: { preloadedPages?: PageComponentsMap }) {
+  const { pathname, search } = useLocation();
+  useLayoutEffect(() => {
+    window.mpObserveRoute?.();
+  }, [pathname, search]);
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0B1220]">
       <Navbar />

@@ -11,6 +11,7 @@ function visit(previousChoice) {
   let reloads = 0;
   const context = {
     window: {},
+    URL,
     localStorage: {
       getItem: key => storage.get(key),
       setItem: (key, value) => storage.set(key, value)
@@ -20,10 +21,10 @@ function visit(previousChoice) {
       createElement: () => ({}),
       head: { appendChild: script => scripts.push(script.src) }
     },
-    location: {hostname: 'mpcenografia.com', reload: () => reloads++}
+    location: {href: 'https://mpcenografia.com/', hostname: 'mpcenografia.com', reload: () => reloads++}
   };
   runInNewContext(source, context);
-  return {window: context.window, scripts, reloads: () => reloads};
+  return {window: context.window, location: context.location, scripts, reloads: () => reloads};
 }
 
 test('default and refusal keep GTM unloaded', () => {
@@ -43,4 +44,22 @@ test('acceptance loads one container and revocation disables analytics', () => {
   page.window.mpCookiePreferences.set(false);
   assert.equal(page.window.mpAnalyticsAllowed, false);
   assert.equal(page.reloads(), 1);
+});
+
+test('rapid routing queues only distinct consented pages and drops unrelated query fields', () => {
+  const page = visit();
+  page.location.href = 'https://mpcenografia.com/?utm_source=qa&email=private';
+  page.window.mpObserveRoute();
+  page.window.mpCookiePreferences.set(true);
+  page.location.href = 'https://mpcenografia.com/contato/';
+  page.window.mpObserveRoute();
+  page.window.mpObserveRoute();
+  const views = page.window.dataLayer.filter(item => item[1] === 'page_view');
+  assert.equal(views.length, 1);
+  assert.equal(views[0][2].page_location, page.location.href);
+  assert.equal(views[0][2].page_referrer, 'https://mpcenografia.com/?utm_source=qa');
+  page.window.dataLayer.find(item => typeof item === 'function')();
+  page.location.href = 'https://mpcenografia.com/sobre/';
+  page.window.mpObserveRoute();
+  assert.equal(page.window.dataLayer.filter(item => item[1] === 'page_view').length, 1);
 });

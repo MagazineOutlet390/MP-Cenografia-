@@ -105,7 +105,7 @@ function injectRouteHead(htmlTemplate: string, seo: RouteSeoConfig): string {
   if (seo.path === '/') {
     html = html.replace(
       '</head>',
-      `  <link rel="preload" as="image" href="/assets/aistudio/1793993010240_34b5d8e0.webp" type="image/webp" fetchpriority="high" />\n</head>`
+      `  <link rel="preload" as="image" href="/assets/aistudio/1793993010240_34b5d8e0.webp" imagesrcset="/assets/aistudio/1793993010240_34b5d8e0-480.webp 480w, /assets/aistudio/1793993010240_34b5d8e0.webp 896w" imagesizes="(min-width: 1280px) 490px, (min-width: 1024px) 40vw, (min-width: 480px) 448px, calc(100vw - 32px)" type="image/webp" fetchpriority="high" />\n</head>`
     );
   }
 
@@ -142,7 +142,11 @@ async function run() {
     process.exit(1);
   }
 
-  const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8');
+  const consentSource = fs.readFileSync(path.join(distDir, 'consent.js'), 'utf-8');
+  const baseHtml = fs.readFileSync(indexHtmlPath, 'utf-8').replace(
+    '<script src="/consent.js"></script>',
+    () => `<script>${consentSource}</script>`
+  );
   const preloadedPages = await preloadAllRoutes();
   const routes = getAllIndexableRouteSeos();
 

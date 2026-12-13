@@ -94,6 +94,7 @@ export function SolutionPageTemplate({ solution, relatedProjects }: SolutionPage
                   alt={solution.heroImageAlt}
                   width={800}
                   height={600}
+                  sizes="(min-width: 1280px) 490px, (min-width: 1024px) 40vw, calc(100vw - 32px)"
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                   loading="eager"

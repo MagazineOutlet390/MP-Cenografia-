@@ -12,11 +12,40 @@
       ad_personalization: 'denied'
     };
   }
+  // Observe only the gap between consent and execution of the container.
+  // Once the container starts, GA4 enhanced measurement handles history changes.
+  let pendingPage;
+  function currentPage() {
+    const locationUrl = new URL(location.href);
+    const page = new URL(locationUrl.pathname, locationUrl.origin);
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_id', 'utm_content', 'utm_term', 'gclid']) {
+      const value = locationUrl.searchParams.get(key);
+      if (value && /^[a-zA-Z0-9_.~-]{1,150}$/.test(value)) page.searchParams.set(key, value);
+    }
+    return page.href;
+  }
+  window.mpObserveRoute = function () {
+    if (!pendingPage || !window.mpAnalyticsAllowed) return;
+    const next = currentPage();
+    if (next === pendingPage) return;
+    gtag('event', 'page_view', {
+      send_to: 'G-XJ96CM268T',
+      page_referrer: pendingPage,
+      page_location: next
+    });
+    pendingPage = next;
+  };
   function loadContainer() {
+    pendingPage = currentPage();
+    gtag('set', 'page_location', pendingPage);
     const script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5CDLZ6V3';
     window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
+    window.dataLayer.push(function () {
+      pendingPage = null;
+      gtag('set', 'page_location', undefined);
+    });
     document.head.appendChild(script);
   }
   function clearAnalyticsCookies() {
