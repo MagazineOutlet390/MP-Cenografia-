@@ -12,7 +12,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { companyData } from '../data/company';
-import { trackGenerateLead } from '../lib/gtm';
+import { trackWhatsAppClick } from '../lib/gtm';
 
 interface BudgetFormSectionProps {
   id?: string;
@@ -92,9 +92,6 @@ export function BudgetFormSection({ id = 'orcamento', defaultService = '' }: Bud
 
     setIsSubmitting(true);
 
-    // Registra evento de conversão generate_lead no GTM antes do encaminhamento ao WhatsApp
-    trackGenerateLead();
-
     // Template oficial solicitado
     const message = `NOVA SOLICITAÇÃO DE ORÇAMENTO — MP CENOGRAFIA
 
@@ -110,10 +107,10 @@ ${formData.email.trim()}
 Descrição do projeto:
 ${formData.description.trim()}
 
-Solicitação recebida pelo formulário de orçamento do site.`;
+Solicitação preparada pelo formulário de orçamento do site.`;
 
     const encoded = encodeURIComponent(message);
-    const targetUrl = `https://wa.me/5511966499640?text=${encoded}`;
+    const targetUrl = `${companyData.whatsappLink}?text=${encoded}`;
 
     setRawMessage(message);
     setPreparedUrl(targetUrl);
@@ -188,17 +185,18 @@ Solicitação recebida pelo formulário de orçamento do site.`;
 
               {/* Botão Principal de Ação */}
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <a
-                  href={preparedUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-whatsapp-track="false"
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    trackWhatsAppClick('contato', event.nativeEvent, event.currentTarget);
+                    window.open(preparedUrl, '_blank', 'noopener,noreferrer');
+                  }}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 bg-[#25D366] hover:bg-[#20BA5A] text-white text-sm font-bold uppercase tracking-wider rounded-xl shadow-sm transition-all hover:scale-[1.01] active:scale-[0.99]"
                 >
                   <MessageCircle className="w-5 h-5 fill-white" />
                   <span>Abrir Conversa no WhatsApp</span>
                   <ExternalLink className="w-4 h-4 opacity-80" />
-                </a>
+                </button>
 
                 <button
                   type="button"

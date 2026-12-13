@@ -1,3 +1,4 @@
+import { CookiePreferences } from './CookiePreferences';
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, ExternalLink, ArrowUpRight } from 'lucide-react';
 import { companyData } from '../data/company';
@@ -158,6 +159,8 @@ export function Footer() {
             <span className="text-[#94A3B8]">Fabricação sob medida em PRFV</span>
           </div>
         </div>
+
+        <CookiePreferences />
 
         {/* Institutional Agency Signature */}
         <div className="mt-6 pt-6 border-t border-[#E5E7EB]/70 flex items-center justify-center text-center">
