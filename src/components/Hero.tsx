@@ -67,6 +67,7 @@ export function Hero() {
                     alt="Escultura de cavalo em fibra de vidro em escala real com pintura artística contemporânea fabricada pela MP Cenografia"
                     width={896}
                     height={1195}
+                    sizes="(min-width: 1280px) 490px, (min-width: 1024px) 40vw, (min-width: 480px) 448px, calc(100vw - 32px)"
                     fetchPriority="high"
                     className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 hover:scale-105"
                     loading="eager"

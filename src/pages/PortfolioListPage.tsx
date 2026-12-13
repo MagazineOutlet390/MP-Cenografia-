@@ -79,7 +79,7 @@ export function PortfolioListPage() {
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-10">
-            {filteredProjects.map((project) => (
+            {filteredProjects.map((project, index) => (
               <Link
                 key={project.id}
                 to={`/portfolio/${project.slug}/`}
@@ -92,7 +92,9 @@ export function PortfolioListPage() {
                     width={500}
                     height={312}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    loading="lazy"
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, calc(100vw - 32px)"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchPriority={index === 0 ? 'high' : 'auto'}
                   />
                   <div className="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-[#0B1220] text-[11px] font-medium px-2 py-0.5 rounded-sm shadow-xs">
                     {project.categoryLabel}

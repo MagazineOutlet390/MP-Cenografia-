@@ -20,6 +20,7 @@ interface WaTrackingState {
 
 declare global {
   interface Window {
+    mpObserveRoute?: () => void;
     mpAnalyticsAllowed?: boolean;
     dataLayer: Array<Record<string, unknown>>;
     __mpGtmWaState?: WaTrackingState;
